@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5f8d1tcnhigu"]
+
+[ext_resource type="Texture2D" uid="uid://b21h3oaaq0eck" path="res://assets/roads.png" id="1_37e41"]
+
+[sub_resource type="GDScript" id="GDScript_dxafe"]
+script/source = "extends ParallaxBackground
+
+
+@export var scroll_speed = 4.0
+
+func _process(delta):
+	scroll_base_offset.y += scroll_speed
+"
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = SubResource("GDScript_dxafe")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2(0, 800)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer"]
+scale = Vector2(10, 10)
+texture = ExtResource("1_37e41")
+region_enabled = true
+region_rect = Rect2(208, 0, 32, 80)

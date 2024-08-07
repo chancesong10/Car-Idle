@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckn7gqt0ai768"]
+
+[ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="1_wdlx5"]
+
+[sub_resource type="GDScript" id="GDScript_l03h4"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 400.0
+
+func _physics_process(delta):
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction = Input.get_axis(\"ui_left\", \"ui_right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ughw8"]
+radius = 12.0
+height = 48.0
+
+[node name="Player" type="CharacterBody2D"]
+script = SubResource("GDScript_l03h4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_wdlx5")
+region_enabled = true
+region_rect = Rect2(233, 100, 29, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ughw8")
