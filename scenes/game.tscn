@@ -1,12 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=6 format=3 uid="uid://huysum0s7vnh"]
 
+[ext_resource type="Script" path="res://scenes/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
 [ext_resource type="PackedScene" uid="uid://ckn7gqt0ai768" path="res://scenes/player.tscn" id="1_rb1jh"]
+[ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
 
 [node name="Game" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_5igjj")
+
+[node name="Label" type="Label" parent="GameManager"]
+offset_left = -11.0
+offset_top = -458.0
+offset_right = 29.0
+offset_bottom = -406.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

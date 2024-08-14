@@ -5,8 +5,8 @@
 [sub_resource type="GDScript" id="GDScript_dxafe"]
 script/source = "extends ParallaxBackground
 
-
 @export var scroll_speed = 4.0
+
 
 func _process(delta):
 	scroll_base_offset.y += scroll_speed
@@ -16,10 +16,14 @@ func _process(delta):
 script = SubResource("GDScript_dxafe")
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="."]
-motion_mirroring = Vector2(0, 800)
+motion_mirroring = Vector2(0, 1600)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer"]
-scale = Vector2(10, 10)
+scale = Vector2(15, 20)
 texture = ExtResource("1_37e41")
 region_enabled = true
 region_rect = Rect2(208, 0, 32, 80)
+
+[node name="TileMap" type="TileMap" parent="ParallaxLayer"]
+format = 2
+layer_0/tile_data = PackedInt32Array(-196607, 393216, 1, -196606, 393216, 1, -196605, 393216, 1, -196608, 393216, 1, -131073, 393216, 1, -131074, 393216, 1, -131075, 393216, 1)
