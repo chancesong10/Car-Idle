@@ -37,13 +37,13 @@ offset = Vector2(0, 300)
 transform = Transform2D(1, 0, 0, 1, 0, 300)
 
 [node name="LeftBoundary" type="StaticBody2D" parent="."]
-position = Vector2(-160, 0)
+position = Vector2(-241, -4)
 
 [node name="LeftCollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
 shape = SubResource("WorldBoundaryShape2D_ehnon")
 
 [node name="RightBoundary" type="StaticBody2D" parent="."]
-position = Vector2(160, 0)
+position = Vector2(238, -3)
 rotation = -3.14159
 
 [node name="RightCollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
