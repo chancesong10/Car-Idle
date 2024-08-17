@@ -4,7 +4,7 @@ extends Node
 @onready var labelLevel = $level
 @onready var counter = int(speed)
 @onready var level = 1
-@onready var exp = 0
+@onready var exp = 1
 var score = 0
 var speed = 1
 
