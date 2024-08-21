@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=8 format=3 uid="uid://huysum0s7vnh"]
 
-[ext_resource type="Script" path="res://scenes/GameManager.gd" id="1_5igjj"]
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
+[ext_resource type="PackedScene" uid="uid://dh4celyiv68rs" path="res://scenes/horizontal_spawner.tscn" id="1_o0dur"]
 [ext_resource type="PackedScene" uid="uid://ckn7gqt0ai768" path="res://scenes/player.tscn" id="1_rb1jh"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
+[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemy.tscn" id="2_uueuj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
@@ -39,9 +41,9 @@ color = Color(0.823691, 0.7349, 0.56523, 1)
 
 [node name="label" type="Label" parent="GameManager"]
 z_index = 2
-offset_left = -20.0
+offset_left = -232.0
 offset_top = -502.0
-offset_right = 20.0
+offset_right = 224.0
 offset_bottom = -450.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
@@ -71,6 +73,10 @@ offset_top = -451.0
 offset_right = -208.0
 offset_bottom = -420.0
 text = "1"
+
+[node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
+position = Vector2(0, -500)
+spawnling_scene = ExtResource("2_uueuj")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
