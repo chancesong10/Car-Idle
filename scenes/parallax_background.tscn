@@ -6,9 +6,14 @@
 [sub_resource type="GDScript" id="GDScript_dxafe"]
 script/source = "extends ParallaxBackground
 
-@export var scroll_speed = 4.0
 
 
+const speedDict = {
+	\"slow\": 2.0,
+	\"medium\": 4.0,
+	\"fast\": 8.0
+}
+@export var scroll_speed = speedDict[\"slow\"]
 func _process(delta):
 	scroll_base_offset.y += scroll_speed
 "
