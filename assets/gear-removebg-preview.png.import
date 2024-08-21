@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hsd2ag6ee8hb"
-path="res://.godot/imported/gear-removebg-preview.png-5bd02500d47ee618a1778a86a2d7fb71.ctex"
+path="res://.godot/imported/gear-removebg-preview.png-f9b0676cfff18c3c85c512e805c3b3c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://gear-removebg-preview.png"
-dest_files=["res://.godot/imported/gear-removebg-preview.png-5bd02500d47ee618a1778a86a2d7fb71.ctex"]
+source_file="res://assets/gear-removebg-preview.png"
+dest_files=["res://.godot/imported/gear-removebg-preview.png-f9b0676cfff18c3c85c512e805c3b3c8.ctex"]
 
 [params]
 

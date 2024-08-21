@@ -1,11 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=9 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
 [ext_resource type="PackedScene" uid="uid://dh4celyiv68rs" path="res://scenes/horizontal_spawner.tscn" id="1_o0dur"]
 [ext_resource type="PackedScene" uid="uid://ckn7gqt0ai768" path="res://scenes/player.tscn" id="1_rb1jh"]
+[ext_resource type="Texture2D" uid="uid://hsd2ag6ee8hb" path="res://assets/gear-removebg-preview.png" id="2_f7axq"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
-[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemy.tscn" id="2_uueuj"]
+[ext_resource type="PackedScene" uid="uid://cjj5r4ijgb3k5" path="res://scenes/enemy.tscn" id="2_uueuj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
@@ -39,6 +40,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.823691, 0.7349, 0.56523, 1)
 
+[node name="HBoxContainer" type="HBoxContainer" parent="GameManager/main interface"]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 29.0
+offset_right = 591.0
+offset_bottom = 69.0
+
+[node name="Gear-removebg-preview" type="Sprite2D" parent="GameManager/main interface/HBoxContainer"]
+position = Vector2(19, 22)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_f7axq")
+
 [node name="label" type="Label" parent="GameManager"]
 z_index = 2
 offset_left = -232.0
@@ -53,26 +66,38 @@ text = "0"
 horizontal_alignment = 1
 
 [node name="Miles per hr" type="Label" parent="GameManager"]
-offset_left = -50.0
-offset_top = -450.0
-offset_right = 48.0
-offset_bottom = -427.0
+offset_left = -230.0
+offset_top = -445.0
+offset_right = 222.0
+offset_bottom = -421.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 21
 text = "100 Miles/Hr"
+horizontal_alignment = 1
 
 [node name="gears" type="Label" parent="GameManager"]
-offset_left = 227.0
-offset_top = -476.0
-offset_right = 288.0
-offset_bottom = -435.0
+offset_left = 202.0
+offset_top = -472.0
+offset_right = 263.0
+offset_bottom = -431.0
 rotation = -0.00100438
-text = "5"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 26
+text = "4"
+horizontal_alignment = 1
 
 [node name="level" type="Label" parent="GameManager"]
-offset_left = -242.0
-offset_top = -451.0
-offset_right = -208.0
-offset_bottom = -420.0
+offset_left = -249.0
+offset_top = -444.0
+offset_right = -215.0
+offset_bottom = -413.0
+theme_override_fonts/font = ExtResource("2_q16mk")
 text = "1"
+horizontal_alignment = 1
 
 [node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
 position = Vector2(0, -500)

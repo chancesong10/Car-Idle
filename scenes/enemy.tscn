@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://chf7wttpfv07i"]
+[gd_scene load_steps=4 format=3 uid="uid://cjj5r4ijgb3k5"]
 
 [ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="1_1hcut"]
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="1_dwv4v"]
