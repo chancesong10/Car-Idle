@@ -1,20 +1,20 @@
 [gd_scene load_steps=4 format=3 uid="uid://chf7wttpfv07i"]
 
-[ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="1_1hcut"]
-[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_dwv4v"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_vyh8c"]
+[ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="2_v1n8c"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vjwpu"]
 height = 44.0
 
 [node name="Enemy" type="Area2D"]
 scale = Vector2(2, 2)
-script = ExtResource("1_dwv4v")
+script = ExtResource("1_vyh8c")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 3.14159
-texture = ExtResource("1_1hcut")
+texture = ExtResource("2_v1n8c")
 region_enabled = true
-region_rect = Rect2(426, 111, 26, 44)
+region_rect = Rect2(400, 111, 26, 45)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_vjwpu")

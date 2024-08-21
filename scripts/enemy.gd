@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var move_speed = 300
+@export var move_speed = 500
 
 var game_manager
 

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dh4celyiv68rs" path="res://scenes/horizontal_spawner.tscn" id="1_o0dur"]
 [ext_resource type="PackedScene" uid="uid://ckn7gqt0ai768" path="res://scenes/player.tscn" id="1_rb1jh"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
-[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemy.tscn" id="2_uueuj"]
+[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="2_uueuj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)

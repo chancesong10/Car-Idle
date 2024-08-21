@@ -1,7 +1,7 @@
 extends Timer
 
 @export var min_wait_time = 0.5
-@export var max_wait_time = 7
+@export var max_wait_time = 3
 
 func _ready():
 	if autostart:
@@ -13,6 +13,5 @@ func random_start():
 	start()
 
 func _on_timeout() -> void:
-	print("hi")
 	if not one_shot:
 		random_start()

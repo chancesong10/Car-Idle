@@ -10,3 +10,4 @@ script = ExtResource("1_71n5x")
 autostart = true
 
 [connection signal="timeout" from="RandomTimer" to="." method="spawn"]
+[connection signal="timeout" from="RandomTimer" to="RandomTimer" method="_on_timeout"]
