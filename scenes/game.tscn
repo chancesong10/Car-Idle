@@ -12,10 +12,6 @@ normal = Vector2(1, 0)
 
 [node name="Game" type="Node2D"]
 
-[node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
-position = Vector2(0, -500)
-spawnling_scene = ExtResource("2_uueuj")
-
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_5igjj")
@@ -45,9 +41,9 @@ color = Color(0.823691, 0.7349, 0.56523, 1)
 
 [node name="label" type="Label" parent="GameManager"]
 z_index = 2
-offset_left = -20.0
+offset_left = -232.0
 offset_top = -502.0
-offset_right = 20.0
+offset_right = 224.0
 offset_bottom = -450.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
@@ -77,6 +73,10 @@ offset_top = -451.0
 offset_right = -208.0
 offset_bottom = -420.0
 text = "1"
+
+[node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
+position = Vector2(0, -500)
+spawnling_scene = ExtResource("2_uueuj")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
