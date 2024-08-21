@@ -20,17 +20,63 @@ spawnling_scene = ExtResource("2_uueuj")
 unique_name_in_owner = true
 script = ExtResource("1_5igjj")
 
-[node name="Label" type="Label" parent="GameManager"]
-offset_left = -11.0
-offset_top = -458.0
-offset_right = 29.0
-offset_bottom = -406.0
+[node name="main interface" type="Control" parent="GameManager"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -306.0
+offset_top = -513.0
+offset_right = 304.0
+offset_bottom = -405.0
+
+[node name="color" type="ColorRect" parent="GameManager/main interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.131
+anchor_top = -0.13
+anchor_right = 1.133
+anchor_bottom = 0.889
+offset_left = 79.648
+offset_top = 14.04
+offset_right = -79.864
+offset_bottom = 11.988
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.823691, 0.7349, 0.56523, 1)
+
+[node name="label" type="Label" parent="GameManager"]
+z_index = 2
+offset_left = -20.0
+offset_top = -502.0
+offset_right = 20.0
+offset_bottom = -450.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("2_q16mk")
 theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
+
+[node name="Miles per hr" type="Label" parent="GameManager"]
+offset_left = -50.0
+offset_top = -450.0
+offset_right = 48.0
+offset_bottom = -427.0
+text = "100 Miles/Hr"
+
+[node name="gears" type="Label" parent="GameManager"]
+offset_left = 227.0
+offset_top = -476.0
+offset_right = 288.0
+offset_bottom = -435.0
+rotation = -0.00100438
+text = "5"
+
+[node name="level" type="Label" parent="GameManager"]
+offset_left = -242.0
+offset_top = -451.0
+offset_right = -208.0
+offset_bottom = -420.0
+text = "1"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
