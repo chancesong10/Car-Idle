@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://bio1vv0s4ayd2"]
+
+[ext_resource type="Texture2D" uid="uid://8e7xea4nisro" path="res://assets/explosions/explosion-1-f/Sprites.png" id="1_mxise"]
+[ext_resource type="Script" path="res://scripts/explosion.gd" id="2_t33ye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtd1b"]
+atlas = ExtResource("1_mxise")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1alh"]
+atlas = ExtResource("1_mxise")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa71s"]
+atlas = ExtResource("1_mxise")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owl7t"]
+atlas = ExtResource("1_mxise")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0ioa"]
+atlas = ExtResource("1_mxise")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxn14"]
+atlas = ExtResource("1_mxise")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tql1q"]
+atlas = ExtResource("1_mxise")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tpe2"]
+atlas = ExtResource("1_mxise")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8y8tm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtd1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1alh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa71s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owl7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0ioa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxn14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tql1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tpe2")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D"]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_8y8tm")
+autoplay = "default"
+frame = 7
+frame_progress = 1.0
+script = ExtResource("2_t33ye")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
