@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=10 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://hsd2ag6ee8hb" path="res://assets/gear-removebg-preview.png" id="2_f7axq"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
 [ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="2_uueuj"]
+[ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
@@ -18,6 +19,7 @@ unique_name_in_owner = true
 script = ExtResource("1_5igjj")
 
 [node name="main interface" type="Control" parent="GameManager"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -306.0
@@ -106,8 +108,17 @@ spawnling_scene = ExtResource("2_uueuj")
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("1_rb1jh")]
-position = Vector2(0, 241)
+position = Vector2(0, 289)
 scale = Vector2(2, 2)
+
+[node name="Joystick" parent="Player" instance=ExtResource("8_bic83")]
+position = Vector2(0, -0.500015)
+scale = Vector2(0.025, 0.025)
+
+[node name="Button" parent="Player/Joystick" index="1"]
+offset_left = -6080.0
+offset_right = -5320.0
+offset_bottom = -2345.0
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("1_k1oq6")]
 offset = Vector2(0, 300)
@@ -125,3 +136,5 @@ rotation = -3.14159
 
 [node name="RightCollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
 shape = SubResource("WorldBoundaryShape2D_ehnon")
+
+[editable path="Player/Joystick"]

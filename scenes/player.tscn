@@ -5,18 +5,25 @@
 [sub_resource type="GDScript" id="GDScript_l03h4"]
 script/source = "extends CharacterBody2D
 
-const SPEED = 400.0
+#@onready var joystick = $\"../Joystick\"
+@onready var joystick = $Joystick
+
+const SPEED = 800.0
 
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction = Input.get_axis(\"ui_left\", \"ui_right\")
+	#var direction = Input.get_axis(\"ui_left\", \"ui_right\")
+	var direction = joystick.posVector
+	
 	if direction:
-		velocity.x = direction * SPEED
+		#velocity.x = direction * SPEED
+		velocity = direction * SPEED
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		#velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity = Vector2(0,0)
 
-	move_and_slide()
+	move_and_collide(velocity * delta)
 "
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ughw8"]

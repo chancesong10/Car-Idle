@@ -1,4 +1,4 @@
 extends "res://scripts/enemy.gd"
 
 func _ready():
-	move_speed = move_speed * 2
+	velocity = Vector2(0, 200).normalized() * move_speed * 1.5

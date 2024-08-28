@@ -12,5 +12,5 @@ func _ready():
 	play(explosion_animations[random_explosion_index])
 
 func _on_animation_finished():
-	print("freed explosion")
+	#print("freed explosion")
 	queue_free()

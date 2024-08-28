@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cto4oo63x40v1"]
+
+[ext_resource type="Script" path="res://scripts/Joystick.gd" id="1_lstrj"]
+[ext_resource type="Script" path="res://scripts/Knob.gd" id="2_62b5k"]
+[ext_resource type="Texture2D" uid="uid://7m6v3dfsb6md" path="res://assets/joystick/joyknobpng.png" id="3_8wrcu"]
+
+[node name="Joystick" type="Node2D"]
+script = ExtResource("1_lstrj")
+
+[node name="Knob" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_8wrcu")
+script = ExtResource("2_62b5k")
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -2816.0
+offset_top = -2800.0
+offset_right = -2460.0
+offset_bottom = -2450.0
+scale = Vector2(16, 16)
+
+[connection signal="button_down" from="Button" to="Knob" method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="Knob" method="_on_button_button_up"]
