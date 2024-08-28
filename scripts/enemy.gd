@@ -15,5 +15,5 @@ func _on_body_entered(body):
 	#explosion.car = enemy
 	explosion.global_position = global_position
 	#explosion.set_as_top_level(true)
-	game_manager.add_exp(1000)
+	game_manager.add_exp(100)
 	queue_free()
