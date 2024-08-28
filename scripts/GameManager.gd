@@ -2,33 +2,62 @@ extends Node
 @onready var label = $label
 @onready var labelHR = $"Miles per hr"
 @onready var labelLevel = $level
+@onready var labelEXP = $exp
 
+signal exp_gained(growth_data)
+var levelMultiply = 1
 var level = 1
 var player_exp = 1
 var score = 0
-var miles_per_second = 2437923
+var miles_per_second = 100
+var exp_total = 0
+var exp_req = get_req_exp(level + 1)
+
 
 func add_exp(value):
 	print("added %s exp" % value)
 	player_exp += value
 
 func update_score(delta):
-	score += miles_per_second * delta
-	player_exp += 1
+	score += miles_per_second * delta * levelMultiply
+	gain_exp(1)
+	#player_exp += 1
+	
 	
 func update_score_ui():
 	label.text = str(snapped(score, 1))
-	labelHR.text = str(miles_per_second) + " miles/second"
-	labelLevel.text = str(player_exp)
+	labelHR.text = str(miles_per_second * levelMultiply) + " miles/second"
+	labelLevel.text = str(level)
+	labelEXP.text = str(player_exp)
+
+
 
 func _process(delta):
 	update_score(delta)
 	#if Engine.get_process_frames() % 10 == 0:
 	update_score_ui()
-	#if player_exp == 10:
-		#level += 1
-		#player_exp = 0
+	
 
+
+func get_req_exp(level):
+	return round(pow(level, 3.6) + level * 100)
+
+func level_up():
+		level += 1
+		exp_req = get_req_exp(level + 1)
+		levelMultiply += 0.5
+
+func gain_exp(amount):
+	exp_total += amount
+	player_exp += amount
+	var growth_data = []
+	while player_exp >= exp_req:
+		player_exp -= exp_req
+		growth_data.append([exp_req, exp_req])
+		level_up()
+	growth_data.append([player_exp, exp_req])
+	emit_signal("exp_gained", growth_data)
+	
 
 	
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=13 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
@@ -8,6 +8,14 @@
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
 [ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="2_uueuj"]
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
+[ext_resource type="Texture2D" uid="uid://blr4ow6c7ju67" path="res://assets/preview(1).png" id="3_04fng"]
+[ext_resource type="Script" path="res://scripts/game.tres.gd" id="5_u52id"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
+bg_color = Color(0.286159, 0.70233, 0.321043, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50iej"]
+bg_color = Color(0.59616, 0.186466, 0.228081, 1)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
@@ -54,6 +62,11 @@ position = Vector2(19, 22)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_f7axq")
 
+[node name="Preview(1)" type="Sprite2D" parent="GameManager/main interface"]
+position = Vector2(356, 34)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("3_04fng")
+
 [node name="label" type="Label" parent="GameManager"]
 z_index = 2
 offset_left = -232.0
@@ -68,9 +81,9 @@ text = "0"
 horizontal_alignment = 1
 
 [node name="Miles per hr" type="Label" parent="GameManager"]
-offset_left = -230.0
+offset_left = -218.0
 offset_top = -445.0
-offset_right = 222.0
+offset_right = 234.0
 offset_bottom = -421.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 8
@@ -93,13 +106,29 @@ text = "4"
 horizontal_alignment = 1
 
 [node name="level" type="Label" parent="GameManager"]
-offset_left = -249.0
-offset_top = -444.0
-offset_right = -215.0
-offset_bottom = -413.0
+offset_left = -301.0
+offset_top = -488.0
+offset_right = -261.0
+offset_bottom = -457.0
 theme_override_fonts/font = ExtResource("2_q16mk")
-text = "1"
+text = "level"
 horizontal_alignment = 1
+
+[node name="exp" type="Label" parent="GameManager"]
+offset_left = -249.0
+offset_top = -495.0
+offset_right = -209.0
+offset_bottom = -472.0
+text = "exp"
+
+[node name="ProgressBar" type="ProgressBar" parent="GameManager"]
+offset_left = -297.0
+offset_top = -453.0
+offset_right = -74.0
+offset_bottom = -413.0
+theme_override_styles/background = SubResource("StyleBoxFlat_uteed")
+theme_override_styles/fill = SubResource("StyleBoxFlat_50iej")
+script = ExtResource("5_u52id")
 
 [node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
 position = Vector2(0, -500)
@@ -138,3 +167,4 @@ rotation = -3.14159
 shape = SubResource("WorldBoundaryShape2D_ehnon")
 
 [editable path="Player/Joystick"]
+[connection signal="exp_gained" from="GameManager" to="GameManager/ProgressBar" method="_on_game_manager_exp_gained"]
