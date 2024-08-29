@@ -24,7 +24,7 @@ func _physics_process(delta):
 	if collision: 
 		#print("collided")
 		sprite_2d.death()
-		velocity = velocity.bounce(collision.get_normal())
+		velocity = velocity.bounce(collision.get_normal()) * 0.7
 		var collider = collision.get_collider()
 		if collider is CharacterBody2D:
 			#print("applying push")
