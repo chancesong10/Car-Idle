@@ -11,6 +11,7 @@ var level = 1
 var player_exp = 1
 var score = 0
 var base_miles_per_second = 1
+var max_scroll_speed = 30
 var exp_total = 0
 var exp_req = get_req_exp(level + 1)
 var total_miles_per_second = 0

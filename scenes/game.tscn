@@ -163,7 +163,6 @@ spawnling_scene = ExtResource("2_uueuj")
 
 [node name="Player" parent="." instance=ExtResource("1_rb1jh")]
 position = Vector2(0, 232)
-scale = Vector2(2, 2)
 
 [node name="Joystick" parent="Player" instance=ExtResource("8_bic83")]
 position = Vector2(0, -0.500015)

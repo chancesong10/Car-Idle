@@ -16,6 +16,7 @@ func death():
 	var explosion = death_explosion.instantiate()
 	get_tree().root.add_child(explosion)
 	explosion.speed = game_manager.total_miles_per_second
+	explosion.max_speed = game_manager.max_scroll_speed
 	explosion.global_position = global_position
 	game_manager.gain_exp(1000)
 	queue_free()
