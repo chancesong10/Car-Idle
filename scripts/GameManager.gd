@@ -9,24 +9,26 @@ var levelMultiply = 1
 var level = 1
 var player_exp = 1
 var score = 0
-var miles_per_second = 100
+var miles_per_second = 1
 var exp_total = 0
 var exp_req = get_req_exp(level + 1)
-
+var total_miles_per_second = 0
 
 func add_exp(value):
 	print("added %s exp" % value)
 	player_exp += value
 
 func update_score(delta):
-	score += miles_per_second * delta * levelMultiply
-	gain_exp(1)
-	#player_exp += 1
+	total_miles_per_second = miles_per_second * levelMultiply
+	score += delta * total_miles_per_second
+	gain_exp(total_miles_per_second * delta)
+		
+
 	
 	
 func update_score_ui():
 	label.text = str(snapped(score, 1))
-	labelHR.text = str(miles_per_second * levelMultiply) + " miles/second"
+	labelHR.text = str(total_miles_per_second) + " miles/second"
 	labelLevel.text = str(level)
 	labelEXP.text = str(player_exp)
 
@@ -40,7 +42,7 @@ func _process(delta):
 
 
 func get_req_exp(level):
-	return round(pow(level, 3.6) + level * 100)
+	return round(pow(level, 2) + level * 100 + 100)
 
 func level_up():
 		level += 1

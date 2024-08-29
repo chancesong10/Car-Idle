@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="2_uueuj"]
 [ext_resource type="Texture2D" uid="uid://blr4ow6c7ju67" path="res://assets/preview(1).png" id="3_04fng"]
 [ext_resource type="Script" path="res://scripts/game.tres.gd" id="5_u52id"]
-[ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
+[ext_resource type="PackedScene" path="res://scenes/joystick.tscn" id="8_bic83"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
 bg_color = Color(0.194705, 0.15458, 0.0176609, 1)

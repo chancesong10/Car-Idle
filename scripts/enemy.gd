@@ -25,7 +25,7 @@ func _physics_process(delta):
 		#explosion.car = enemy
 		explosion.global_position = global_position
 		#explosion.set_as_top_level(true)
-		game_manager.add_exp(1000)
+		game_manager.gain_exp(1000)
 
 		queue_free()
 	
