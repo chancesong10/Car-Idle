@@ -7,6 +7,7 @@ var push_force = 500
 
 var game_manager
 var death_explosion = preload("res://scenes/explosions/explosion.tscn")
+var rotation_speed = 0
 
 func _ready():
 	velocity = Vector2(0, 200).normalized() * move_speed
@@ -14,6 +15,7 @@ func _ready():
 func death():
 	var explosion = death_explosion.instantiate()
 	get_tree().root.add_child(explosion)
+	explosion.speed = game_manager.total_miles_per_second
 	explosion.global_position = global_position
 	game_manager.gain_exp(1000)
 	queue_free()
@@ -25,6 +27,8 @@ func _physics_process(delta):
 		#print("collided")
 		sprite_2d.death()
 		velocity = velocity.bounce(collision.get_normal()) * 0.7
+		rotation_speed = randf_range(-20, 20)
+		
 		var collider = collision.get_collider()
 		if collider is CharacterBody2D:
 			#print("applying push")
@@ -32,6 +36,7 @@ func _physics_process(delta):
 		
 		await get_tree().create_timer(1).timeout
 		death()
+	rotation += rotation_speed * delta
 
 	
 #func _on_body_entered(body):	

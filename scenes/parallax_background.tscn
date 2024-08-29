@@ -8,14 +8,14 @@ script/source = "extends ParallaxBackground
 
 @onready var game_manager = %GameManager
 
-const speedDict = {
-	\"slow\": 2.0,
-	\"medium\": 4.0,
-	\"fast\": 8.0
-}
-@export var scroll_speed = speedDict[\"slow\"]
+#const speedDict = {
+	#\"slow\": 2.0,
+	#\"medium\": 4.0,
+	#\"fast\": 8.0
+#}
+#@export var scroll_speed = speedDict[\"slow\"]
 func _process(delta):
-	scroll_base_offset.y += game_manager.miles_per_second
+	scroll_base_offset.y += game_manager.total_miles_per_second
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vuvrt"]

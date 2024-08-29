@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=3 uid="uid://bio1vv0s4ayd2"]
+[gd_scene load_steps=82 format=3 uid="uid://bio1vv0s4ayd2"]
 
 [ext_resource type="Texture2D" uid="uid://b72bxfbwmsmvx" path="res://assets/explosions/explosion-1-a/spritesheet.png" id="1_esbun"]
 [ext_resource type="Texture2D" uid="uid://g84qmgj3jcp8" path="res://assets/explosions/explosion-1-b/spritesheet.png" id="2_nntvv"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://8e7xea4nisro" path="res://assets/explosions/explosion-1-f/Sprites.png" id="6_571d1"]
 [ext_resource type="Script" path="res://scripts/enemy/explosion.gd" id="6_aompl"]
 [ext_resource type="Texture2D" uid="uid://c1mfwoapiegpl" path="res://assets/explosions/explosion-1-g/spritesheet.png" id="7_nxvvh"]
+[ext_resource type="Script" path="res://scripts/enemy/explosionSprite.gd" id="9_73s8m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_if75t"]
 atlas = ExtResource("1_esbun")
@@ -542,13 +543,14 @@ radius = 16.0
 
 [node name="Explosion" type="Area2D"]
 scale = Vector2(4, 4)
+script = ExtResource("6_aompl")
 
 [node name="Explosion" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, 9.53674e-07)
 scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_acsou")
 animation = &"explosion_6"
-script = ExtResource("6_aompl")
+script = ExtResource("9_73s8m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_7rq2r")

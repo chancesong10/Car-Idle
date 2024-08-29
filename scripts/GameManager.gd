@@ -26,7 +26,7 @@ func update_score_ui():
 	label.text = str(snapped(score, 1))
 	labelHR.text = str(total_miles_per_second) + " miles/second"
 	labelLevel.text = str(level)
-	labelEXP.text = str(exp_total)
+	labelEXP.text = str(snapped(exp_total, 1))
 
 
 
