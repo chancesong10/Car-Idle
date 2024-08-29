@@ -1,7 +1,7 @@
 extends Timer
 
 @export var min_wait_time = 0.5
-@export var max_wait_time = 3
+@export var max_wait_time = 2.5
 
 func _ready():
 	if autostart:

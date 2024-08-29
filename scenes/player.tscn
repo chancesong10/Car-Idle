@@ -8,7 +8,8 @@ script/source = "extends CharacterBody2D
 #@onready var joystick = $\"../Joystick\"
 @onready var joystick = $Joystick
 
-const SPEED = 800.0
+var SPEED = 1200.0
+var push_force = 500.0
 
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
@@ -23,7 +24,13 @@ func _physics_process(delta):
 		#velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity = Vector2(0,0)
 
-	move_and_collide(velocity * delta)
+	var collision = move_and_collide(velocity * delta)
+	##move_and_slide()
+	if collision:
+		var collider = collision.get_collider()
+		if collider is CharacterBody2D:
+			#print(\"applying push\")
+			collider.velocity = -collision.get_normal() * push_force
 "
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ughw8"]
@@ -31,6 +38,8 @@ radius = 12.0
 height = 48.0
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 7
+motion_mode = 1
 script = SubResource("GDScript_l03h4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

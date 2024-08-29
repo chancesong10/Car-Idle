@@ -1,0 +1,38 @@
+extends CharacterBody2D
+@onready var sprite_2d = $Sprite2D
+
+@export var move_speed = 500
+var push_force = 500
+#@onready var enemy = $"."
+
+var game_manager
+var death_explosion = preload("res://scenes/explosions/explosion.tscn")
+
+func _ready():
+	velocity = Vector2(0, 200).normalized() * move_speed
+
+func death():
+	var explosion = death_explosion.instantiate()
+	get_tree().root.add_child(explosion)
+	explosion.global_position = global_position
+	game_manager.gain_exp(1000)
+	queue_free()
+
+func _physics_process(delta):
+	var collision = move_and_collide(velocity * delta)
+		
+	if collision: 
+		#print("collided")
+		sprite_2d.death()
+		velocity = velocity.bounce(collision.get_normal())
+		var collider = collision.get_collider()
+		if collider is CharacterBody2D:
+			#print("applying push")
+			collider.velocity = -collision.get_normal() * push_force
+		
+		await get_tree().create_timer(1).timeout
+		death()
+
+	
+#func _on_body_entered(body):	
+
