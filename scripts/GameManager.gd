@@ -1,21 +1,22 @@
 extends Node
-@onready var label = $label
-@onready var labelHR = $"Miles per hr"
-@onready var labelLevel = $level
+
 @onready var labelEXP = $exp
+@onready var labelLevel = $ProgressBar/level
+@onready var label = $VBoxContainer/label
+@onready var labelHR = $"VBoxContainer/Miles per hr"
 
 signal exp_gained(growth_data)
 var levelMultiply = 1
 var level = 1
 var player_exp = 1
 var score = 0
-var miles_per_second = 1
+var base_miles_per_second = 1
 var exp_total = 0
 var exp_req = get_req_exp(level + 1)
 var total_miles_per_second = 0
 
 func update_score(delta):
-	total_miles_per_second = miles_per_second * levelMultiply
+	total_miles_per_second = base_miles_per_second * levelMultiply
 	score += delta * total_miles_per_second
 	gain_exp(total_miles_per_second * delta)
 		

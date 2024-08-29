@@ -14,7 +14,7 @@ const explosion_animations = [
 ]
 
 func _ready():
-	print("spawned explosion")
+	#print("spawned explosion")
 	var random_explosion_index = randi() % explosion_animations.size() 
 	match explosion_animations[random_explosion_index]:
 		"explosion_1":

@@ -12,15 +12,37 @@
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
-bg_color = Color(0.194705, 0.15458, 0.0176609, 1)
+bg_color = Color(0.489622, 0.489622, 0.489622, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50iej"]
-bg_color = Color(0, 0.956863, 0.0156863, 1)
+bg_color = Color(1.24177e-05, 0.988409, 0.54066, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
 normal = Vector2(1, 0)
 
 [node name="Game" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("1_k1oq6")]
+offset = Vector2(0, 300)
+transform = Transform2D(1, 0, 0, 1, 0, 300)
 
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
@@ -67,12 +89,16 @@ position = Vector2(356, 34)
 scale = Vector2(0.07, 0.07)
 texture = ExtResource("3_04fng")
 
-[node name="label" type="Label" parent="GameManager"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameManager"]
+offset_left = -304.0
+offset_top = -496.0
+offset_right = 304.0
+offset_bottom = -422.0
+alignment = 1
+
+[node name="label" type="Label" parent="GameManager/VBoxContainer"]
 z_index = 2
-offset_left = -232.0
-offset_top = -502.0
-offset_right = 224.0
-offset_bottom = -450.0
+layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("2_q16mk")
@@ -80,11 +106,8 @@ theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
 
-[node name="Miles per hr" type="Label" parent="GameManager"]
-offset_left = -218.0
-offset_top = -445.0
-offset_right = 234.0
-offset_bottom = -421.0
+[node name="Miles per hr" type="Label" parent="GameManager/VBoxContainer"]
+layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 8
 theme_override_fonts/font = ExtResource("2_q16mk")
@@ -114,31 +137,32 @@ text = "exp"
 
 [node name="ProgressBar" type="ProgressBar" parent="GameManager"]
 offset_left = -288.0
-offset_top = -443.0
+offset_top = -440.0
 offset_right = -160.0
-offset_bottom = -421.0
+offset_bottom = -416.0
 theme_override_styles/background = SubResource("StyleBoxFlat_uteed")
 theme_override_styles/fill = SubResource("StyleBoxFlat_50iej")
 show_percentage = false
 script = ExtResource("5_u52id")
 
-[node name="level" type="Label" parent="GameManager"]
-offset_left = -243.0
-offset_top = -438.0
-offset_right = -203.0
-offset_bottom = -419.0
+[node name="level" type="Label" parent="GameManager/ProgressBar"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 6.0
+offset_right = 85.0
+offset_bottom = 25.0
 theme_override_fonts/font = ExtResource("2_q16mk")
 text = "level"
 horizontal_alignment = 1
 
 [node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
-position = Vector2(0, -512)
+position = Vector2(0, -528)
 spawnling_scene = ExtResource("2_uueuj")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("1_rb1jh")]
-position = Vector2(0, 289)
+position = Vector2(0, 232)
 scale = Vector2(2, 2)
 
 [node name="Joystick" parent="Player" instance=ExtResource("8_bic83")]
@@ -149,10 +173,6 @@ scale = Vector2(0.025, 0.025)
 offset_left = -6080.0
 offset_right = -5320.0
 offset_bottom = -2345.0
-
-[node name="ParallaxBackground" parent="." instance=ExtResource("1_k1oq6")]
-offset = Vector2(0, 300)
-transform = Transform2D(1, 0, 0, 1, 0, 300)
 
 [node name="BottomBoundary" type="StaticBody2D" parent="."]
 position = Vector2(0, 512)

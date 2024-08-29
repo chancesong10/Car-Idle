@@ -1,0 +1,192 @@
+[gd_scene load_steps=14 format=3 uid="uid://huysum0s7vnh"]
+
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
+[ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
+[ext_resource type="PackedScene" uid="uid://dh4celyiv68rs" path="res://scenes/horizontal_spawner.tscn" id="1_o0dur"]
+[ext_resource type="PackedScene" uid="uid://ckn7gqt0ai768" path="res://scenes/player.tscn" id="1_rb1jh"]
+[ext_resource type="Texture2D" uid="uid://hsd2ag6ee8hb" path="res://assets/gear-removebg-preview.png" id="2_f7axq"]
+[ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_q16mk"]
+[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="2_uueuj"]
+[ext_resource type="Texture2D" uid="uid://blr4ow6c7ju67" path="res://assets/preview(1).png" id="3_04fng"]
+[ext_resource type="Script" path="res://scripts/progressBar.gd" id="5_u52id"]
+[ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
+bg_color = Color(0.194705, 0.15458, 0.0176609, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50iej"]
+bg_color = Color(0, 0.956863, 0.0156863, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ehnon"]
+normal = Vector2(1, 0)
+
+[node name="Game" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("1_k1oq6")]
+offset = Vector2(0, 300)
+transform = Transform2D(1, 0, 0, 1, 0, 300)
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_5igjj")
+
+[node name="main interface" type="Control" parent="GameManager"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -306.0
+offset_top = -513.0
+offset_right = 304.0
+offset_bottom = -405.0
+
+[node name="color" type="ColorRect" parent="GameManager/main interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.131
+anchor_top = -0.13
+anchor_right = 1.133
+anchor_bottom = 0.889
+offset_left = 79.648
+offset_top = 14.04
+offset_right = -79.864
+offset_bottom = 11.988
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.823691, 0.7349, 0.56523, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameManager/main interface"]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 29.0
+offset_right = 591.0
+offset_bottom = 69.0
+
+[node name="Gear-removebg-preview" type="Sprite2D" parent="GameManager/main interface/HBoxContainer"]
+position = Vector2(19, 22)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_f7axq")
+
+[node name="Preview(1)" type="Sprite2D" parent="GameManager/main interface"]
+position = Vector2(356, 34)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("3_04fng")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameManager"]
+offset_left = -304.0
+offset_top = -496.0
+offset_right = 304.0
+offset_bottom = -422.0
+alignment = 1
+
+[node name="label" type="Label" parent="GameManager/VBoxContainer"]
+z_index = 2
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+
+[node name="Miles per hr" type="Label" parent="GameManager/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 21
+text = "100 Miles/Hr"
+horizontal_alignment = 1
+
+[node name="gears" type="Label" parent="GameManager"]
+offset_left = 202.0
+offset_top = -472.0
+offset_right = 263.0
+offset_bottom = -431.0
+rotation = -0.00100438
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 26
+text = "4"
+horizontal_alignment = 1
+
+[node name="exp" type="Label" parent="GameManager"]
+offset_left = -249.0
+offset_top = -495.0
+offset_right = -209.0
+offset_bottom = -472.0
+text = "exp"
+
+[node name="ProgressBar" type="ProgressBar" parent="GameManager"]
+offset_left = -288.0
+offset_top = -440.0
+offset_right = -160.0
+offset_bottom = -418.0
+theme_override_styles/background = SubResource("StyleBoxFlat_uteed")
+theme_override_styles/fill = SubResource("StyleBoxFlat_50iej")
+show_percentage = false
+script = ExtResource("5_u52id")
+
+[node name="level" type="Label" parent="GameManager/ProgressBar"]
+offset_left = 45.0
+offset_top = 5.0
+offset_right = 85.0
+offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("2_q16mk")
+text = "level"
+horizontal_alignment = 1
+
+[node name="HorizontalSpawner" parent="." instance=ExtResource("1_o0dur")]
+position = Vector2(0, -528)
+spawnling_scene = ExtResource("2_uueuj")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_rb1jh")]
+position = Vector2(0, 289)
+scale = Vector2(2, 2)
+
+[node name="Joystick" parent="Player" instance=ExtResource("8_bic83")]
+position = Vector2(0, -0.500015)
+scale = Vector2(0.025, 0.025)
+
+[node name="Button" parent="Player/Joystick" index="1"]
+offset_left = -6080.0
+offset_right = -5320.0
+offset_bottom = -2345.0
+
+[node name="BottomBoundary" type="StaticBody2D" parent="."]
+position = Vector2(0, 512)
+rotation = -1.5708
+collision_layer = 4
+collision_mask = 4
+
+[node name="BottomCollisionShape2D" type="CollisionShape2D" parent="BottomBoundary"]
+shape = SubResource("WorldBoundaryShape2D_ehnon")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-241, -4)
+
+[node name="LeftCollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("WorldBoundaryShape2D_ehnon")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(238, -3)
+rotation = -3.14159
+
+[node name="RightCollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("WorldBoundaryShape2D_ehnon")
+
+[node name="TopBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-3, -513)
+rotation = 1.5708
+collision_layer = 6
+collision_mask = 6
+
+[node name="TopCollisionShape2D" type="CollisionShape2D" parent="TopBoundary"]
+position = Vector2(1, -3)
+shape = SubResource("WorldBoundaryShape2D_ehnon")
+
+[connection signal="exp_gained" from="GameManager" to="GameManager/ProgressBar" method="_on_game_manager_exp_gained"]
+
+[editable path="Player/Joystick"]
