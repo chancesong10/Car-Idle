@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="2_v1n8c"]
 [ext_resource type="Script" path="res://scripts/enemy/Sprite2D.gd" id="3_kyygg"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vjwpu"]
-height = 44.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v2lnq"]
+radius = 12.5
+height = 46.0
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(2, 2)
@@ -21,4 +22,4 @@ region_rect = Rect2(400, 111, 26, 45)
 script = ExtResource("3_kyygg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_vjwpu")
+shape = SubResource("CapsuleShape2D_v2lnq")
