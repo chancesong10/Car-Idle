@@ -7,8 +7,8 @@ var target_position
 var shake_amplitude = 1
 var shake_speed = 80
 var shake_timer = 0.0
-var max_health: int = 1
-var current_health: int = 1
+var max_health: int = 3
+var current_health: int = 3
 @onready var sprite2d = $Sprite2D
 var game_manager
 
