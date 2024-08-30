@@ -1,51 +1,58 @@
 extends Node
 
+signal spawn_boss(boss_number)
+signal boss_defeated()
+
 @onready var labelEXP = $exp
 @onready var labelLevel = $ProgressBar/level
 @onready var label = $VBoxContainer/label
 @onready var labelHR = $"VBoxContainer/Miles per hr"
 
 signal exp_gained(growth_data)
-var levelMultiply = 1
-var level = 1
+var level_multiply = 1
+var current_level = 1
 var player_exp = 1
 var score = 0
-var base_miles_per_second = 1
+var base_miles_per_second = 10
 var max_scroll_speed = 30
 var exp_total = 0
-var exp_req = get_req_exp(level + 1)
+var exp_req = get_req_exp(current_level + 1)
 var total_miles_per_second = 0
 
-func update_score(delta):
-	total_miles_per_second = base_miles_per_second * levelMultiply
-	score += delta * total_miles_per_second
-	gain_exp(total_miles_per_second * delta)
-		
+var current_boss = 0
+var boss_fight_active = false
 
-	
-	
+func update_current_boss():
+	current_boss += 1
+	boss_fight_active = true
+	emit_signal("spawn_boss", current_boss)
+
+func update_score(delta):
+	if boss_fight_active == false:
+		total_miles_per_second = base_miles_per_second * level_multiply
+		score += delta * total_miles_per_second
+		gain_exp(total_miles_per_second * delta)
+		
+		if total_miles_per_second >= 10 and current_boss == 0:
+			update_current_boss()
+		
 func update_score_ui():
 	label.text = str(snapped(score, 1))
 	labelHR.text = str(total_miles_per_second) + " miles/second"
-	labelLevel.text = str(level)
+	labelLevel.text = str(current_level)
 	labelEXP.text = str(snapped(exp_total, 1))
-
-
 
 func _process(delta):
 	update_score(delta)
-	#if Engine.get_process_frames() % 10 == 0:
 	update_score_ui()
-	
-
 
 func get_req_exp(level):
 	return round(pow(level, 2) + level * 100 + 100)
 
 func level_up():
-		level += 1
-		exp_req = get_req_exp(level + 1)
-		levelMultiply += 0.5
+		current_level += 1
+		exp_req = get_req_exp(current_level + 1)
+		level_multiply += 0.5
 
 func gain_exp(amount):
 	exp_total += amount
@@ -58,7 +65,3 @@ func gain_exp(amount):
 	growth_data.append([player_exp, exp_req])
 	emit_signal("exp_gained", growth_data)
 	
-
-	
-
-

@@ -1,4 +1,7 @@
 extends CharacterBody2D
+
+class_name CarEnemy
+
 @onready var sprite_2d = $Sprite2D
 
 @export var move_speed = 500
@@ -18,20 +21,22 @@ func death():
 	explosion.speed = game_manager.total_miles_per_second
 	explosion.max_speed = game_manager.max_scroll_speed
 	explosion.global_position = global_position
-	game_manager.gain_exp(1000)
+	game_manager.gain_exp(100)
 	queue_free()
+
+func death_animation():
+	sprite_2d.death()
+	rotation_speed = randf_range(-20, 20)
 
 func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 		
 	if collision: 
 		#print("collided")
-		sprite_2d.death()
+		death_animation()
 		velocity = velocity.bounce(collision.get_normal()) * 0.7
-		rotation_speed = randf_range(-20, 20)
-		
 		var collider = collision.get_collider()
-		if collider is CharacterBody2D:
+		if collider is CarEnemy:
 			#print("applying push")
 			collider.velocity = -collision.get_normal() * push_force
 		

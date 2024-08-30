@@ -23,7 +23,7 @@ func _physics_process(delta):
 	# move_and_slide()
 	if collision:
 		var collider = collision.get_collider()
-		if collider is CharacterBody2D:
+		if collider is CarEnemy:
 			#print(\"applying push\")
 			collider.velocity = -collision.get_normal() * push_force
 "
