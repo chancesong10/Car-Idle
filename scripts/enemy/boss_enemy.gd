@@ -10,7 +10,7 @@ var shake_timer = 0.0
 var max_health: int = 3
 var current_health: int = 3
 @onready var sprite2d = $Sprite2D
-var game_manager
+var game_manager: GameManager
 
 var death_explosion = load("res://scenes/explosions/boss_explosion.tscn")
 
@@ -51,6 +51,7 @@ func death():
 	get_tree().root.add_child(explosion)
 	
 	explosion.global_position = global_position
+	game_manager.stop_boss_fight()
 	game_manager.gain_exp(2000)
 	queue_free()
 	
