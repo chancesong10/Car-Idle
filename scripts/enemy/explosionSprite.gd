@@ -3,11 +3,11 @@ extends AnimatedSprite2D
 
 var speed = 0
 
-const explosion_animations = [
+var explosion_animations = [
 	"explosion_1",
 	#"explosion_2",
 	#"explosion_3",
-	"explosion_4",
+	#"explosion_4",
 	#"explosion_5",
 	"explosion_6",
 	"explosion_7",

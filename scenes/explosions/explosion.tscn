@@ -480,7 +480,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"explosion_5",
-"speed": 20.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -551,7 +551,9 @@ script = ExtResource("6_aompl")
 position = Vector2(0, 9.53674e-07)
 scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_acsou")
-animation = &"explosion_6"
+animation = &"explosion_5"
+frame = 16
+frame_progress = 1.0
 script = ExtResource("9_73s8m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxwrfjssc2b3y"]
+
+[ext_resource type="PackedScene" uid="uid://bio1vv0s4ayd2" path="res://scenes/explosions/explosion.tscn" id="1_4wb8s"]
+[ext_resource type="Script" path="res://scripts/enemy/bossExplosionSprite.gd" id="3_yt1q6"]
+
+[node name="BossExplosion" instance=ExtResource("1_4wb8s")]
+
+[node name="Explosion" parent="." index="0"]
+frame = 0
+frame_progress = 0.0
+script = ExtResource("3_yt1q6")
