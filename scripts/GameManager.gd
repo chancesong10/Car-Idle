@@ -34,8 +34,11 @@ func update_score(delta):
 		score += delta * total_miles_per_second
 		gain_exp(total_miles_per_second * delta)
 		
+		# boss fight triggers
 		if total_miles_per_second >= 10 and current_boss == 0:
 			update_current_boss()
+		#if total_miles_per_second >= 30 and current_boss == 1:
+			#pass
 		
 func update_score_ui():
 	label.text = str(snapped(score, 1))
