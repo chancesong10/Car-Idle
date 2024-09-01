@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://cfknhm7qylte8"]
+
+[ext_resource type="Script" path="res://scripts/BossSpawner.gd" id="1_mkuig"]
+[ext_resource type="PackedScene" uid="uid://dn6ugbwgnnyws" path="res://scenes/random_timer.tscn" id="2_qhyao"]
+[ext_resource type="Script" path="res://scripts/RandomTimerMinion.gd" id="3_kj8yv"]
+
+[node name="BossSpawner" type="Node2D"]
+script = ExtResource("1_mkuig")
+
+[node name="BossRandomTimer" parent="." instance=ExtResource("2_qhyao")]
+script = ExtResource("3_kj8yv")
+max_wait_time = 4
+
+[connection signal="boss_ready" from="." to="BossRandomTimer" method="_on_boss_spawner_boss_ready"]
+[connection signal="timeout" from="BossRandomTimer" to="." method="_on_boss_random_timer_timeout"]

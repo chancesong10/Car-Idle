@@ -1,0 +1,57 @@
+extends CharacterBody2D
+class_name BossEnemy
+
+var move_speed = 200
+var target_position
+
+var shake_amplitude = 1
+var shake_speed = 80
+var shake_timer = 0.0
+var max_health: int = 3
+var current_health: int = 3
+@onready var sprite2d = $Sprite2D
+var game_manager: GameManager
+
+var death_explosion = load("res://scenes/explosions/boss_explosion.tscn")
+
+func _ready():
+	target_position = Vector2(0, -280)
+	current_health = max_health
+
+func _physics_process(delta):
+	var distance_to_target = global_position.distance_to(target_position)
+
+	if distance_to_target > 10:
+		position = position.move_toward(target_position, move_speed * delta)
+	else:
+		velocity = Vector2.ZERO
+		
+	# Shake effect
+	shake_timer += delta * shake_speed
+	var shake_offset = Vector2(0, sin(shake_timer) * shake_amplitude)
+	position += shake_offset
+
+func take_damage(damage: int):
+	print("boss took " + str(damage) + " damage, now at " + str(current_health) + " health")
+	sprite2d.damage()
+	current_health -= damage
+	check_death()
+
+func check_death():
+	if current_health <= 0:
+		death()
+		
+func death():
+	print("boss died")
+	var explosion = death_explosion.instantiate()
+	print(explosion)
+	explosion.in_place = true
+	explosion.scale *= 2
+	explosion.max_speed = game_manager.max_scroll_speed
+	get_tree().root.add_child(explosion)
+	
+	explosion.global_position = global_position
+	game_manager.stop_boss_fight()
+	game_manager.gain_exp(2000)
+	queue_free()
+	

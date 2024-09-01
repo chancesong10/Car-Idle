@@ -1,4 +1,4 @@
-extends "res://scripts/enemy/enemy.gd"
+extends CarEnemy
 
 func _ready():
 	#velocity = Vector2(0, 200).normalized() * move_speed * 1.75

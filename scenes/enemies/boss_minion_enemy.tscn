@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://b5wt1tesj5na7"]
+
+[ext_resource type="Script" path="res://scripts/enemy/boss_minion_enemy.gd" id="1_5gbyy"]
+[ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="2_f48y5"]
+[ext_resource type="Script" path="res://scripts/enemy/Sprite2D.gd" id="3_0i8ye"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kmux5"]
+radius = 13.0
+height = 48.0
+
+[node name="BossMinionEnemy" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_5gbyy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 3.14159
+texture = ExtResource("2_f48y5")
+region_enabled = true
+region_rect = Rect2(399, 156, 27, 47)
+script = ExtResource("3_0i8ye")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_kmux5")

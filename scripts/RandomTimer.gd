@@ -1,6 +1,6 @@
 extends Timer
 
-@export var min_wait_time = 0.5
+@export var min_wait_time = 1
 @export var max_wait_time = 2
 
 func _ready():
@@ -15,3 +15,9 @@ func random_start():
 func _on_timeout() -> void:
 	if not one_shot:
 		random_start()
+
+func _on_game_manager_boss_defeated():
+	paused = false
+
+func _on_game_manager_spawn_boss(boss_number):
+	paused = true

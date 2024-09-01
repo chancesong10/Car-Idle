@@ -1,13 +1,13 @@
 extends AnimatedSprite2D
-@onready var game_manager = %GameManager
+#@onready var game_manager = %GameManager
 
 var speed = 0
 
-const explosion_animations = [
+var explosion_animations = [
 	"explosion_1",
 	#"explosion_2",
 	#"explosion_3",
-	"explosion_4",
+	#"explosion_4",
 	#"explosion_5",
 	"explosion_6",
 	"explosion_7",
@@ -33,7 +33,3 @@ func _ready():
 			scale = Vector2(1.1, 1.1)
 			
 	play(explosion_animations[random_explosion_index])
-
-func _on_animation_finished():
-	#print("freed explosion")
-	queue_free()
