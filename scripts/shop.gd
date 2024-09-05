@@ -6,7 +6,6 @@ extends CanvasLayer
 @onready var label_description = $Control/description
 @onready var label_price = $Control/price
 
-#to find current muliplier gained from engine upgrades use: str((game_manager.engine_type) * engine_multiplier)
 
 
 var engine_multiplier = 2

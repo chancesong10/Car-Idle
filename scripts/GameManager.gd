@@ -90,20 +90,44 @@ func gain_gears(amount_gears):
 	gears += amount_gears
 	
 func upgrade_engine():
-	if engine_type == 1 and miles >= 1000:
-		miles -= 1000
-		engine_multiplier = engine_multiplier * 2
-		return true 
-	elif engine_type == 2 and miles >= (1000 * 20):
-		miles -= (1000 * 20)
-		engine_multiplier = engine_multiplier * 2
-		return true
-	elif engine_type == 3 and miles >= (1000 * 20 * 20):
-		miles -= (1000 * 20 * 20)
-		engine_multiplier = engine_multiplier * 2	
-		return true
-	else:
-		return false
+	match engine_type:
+		1:
+			if miles >= 1000:
+				miles -= 1000
+				engine_multiplier = engine_multiplier * 2 
+				return true
+			else:
+				return false
+		2:
+			if miles >= 1000 * 20:
+				miles -= (1000 * 20)
+				engine_multiplier = engine_multiplier * 2
+				return true
+			else:
+				return false
+		3:
+			if miles >= (1000 * 20 * 20):
+				miles -= (1000 * 20 * 20)
+				engine_multiplier = engine_multiplier * 2	
+				return true
+			else:
+				return false
+		_: 
+			return false
+	#if engine_type == 1 and miles >= 1000:
+		#miles -= 1000
+		#engine_multiplier = engine_multiplier * 2
+		#return true 
+	#elif engine_type == 2 and miles >= (1000 * 20):
+		#miles -= (1000 * 20)
+		#engine_multiplier = engine_multiplier * 2
+		#return true
+	#elif engine_type == 3 and miles >= (1000 * 20 * 20):
+		#miles -= (1000 * 20 * 20)
+		#engine_multiplier = engine_multiplier * 2	
+		#return true
+	#else:
+		#return false
 		
 func upgrade_damage():
 	if current_extra_damage == 0 and miles >= 10000:
