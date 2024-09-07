@@ -15,7 +15,7 @@ var level_multiply = 1
 var current_level = 1
 var player_exp = 1
 var miles = 0
-var base_miles_per_second = 20
+var base_miles_per_second = 10
 var max_scroll_speed = 30
 var exp_total = 0
 var exp_req = get_req_exp(current_level + 1)
@@ -114,28 +114,24 @@ func upgrade_engine():
 				return false
 		_: 
 			return false
-	#if engine_type == 1 and miles >= 1000:
-		#miles -= 1000
-		#engine_multiplier = engine_multiplier * 2
-		#return true 
-	#elif engine_type == 2 and miles >= (1000 * 20):
-		#miles -= (1000 * 20)
-		#engine_multiplier = engine_multiplier * 2
-		#return true
-	#elif engine_type == 3 and miles >= (1000 * 20 * 20):
-		#miles -= (1000 * 20 * 20)
-		#engine_multiplier = engine_multiplier * 2	
-		#return true
-	#else:
-		#return false
-		
+
 func upgrade_damage():
-	if current_extra_damage == 0 and miles >= 10000:
-		current_extra_damage += 1
-		miles -= 10000
-		return true
-	else:
-		return false 
+	match current_extra_damage:
+		1:
+			if miles >= 10000:
+				current_extra_damage += 1
+				miles -= 10000
+				return true
+			else:
+				return false 
+		2:
+			if miles >= 10000 * 10:
+				current_extra_damage += 1
+				miles -= 10000 * 10
+				return true
+			else:
+				return false 
+				
 
 var upgrades = {
 	0: {

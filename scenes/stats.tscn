@@ -11,21 +11,6 @@ border_width_right = 7
 border_width_bottom = 7
 border_color = Color(0, 0, 0, 1)
 
-[sub_resource type="Animation" id="Animation_b8ycn"]
-resource_name = "move in"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(2, -850), Vector2(2, 850)]
-}
-
 [sub_resource type="Animation" id="Animation_ma6gn"]
 length = 0.001
 tracks/0/type = "value"
@@ -39,6 +24,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(2, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_b8ycn"]
+resource_name = "move in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, -850), Vector2(2, 850)]
 }
 
 [sub_resource type="Animation" id="Animation_aw7p2"]
@@ -117,6 +117,7 @@ theme_override_font_sizes/font_size = 31
 text = "Miles Multiplied : "
 
 [node name="current damage" type="Label" parent="Control"]
+layout_mode = 0
 offset_left = 12.0
 offset_top = -532.0
 offset_right = 586.0
@@ -126,6 +127,7 @@ theme_override_font_sizes/font_size = 31
 text = "Current Dammage :"
 
 [node name="total exp" type="Label" parent="Control"]
+layout_mode = 0
 offset_left = 13.0
 offset_top = -382.0
 offset_right = 271.0
@@ -135,6 +137,7 @@ theme_override_font_sizes/font_size = 31
 text = "total exp :"
 
 [node name="total miles" type="Label" parent="Control"]
+layout_mode = 0
 offset_left = 12.0
 offset_top = -457.0
 offset_right = 270.0
@@ -144,6 +147,7 @@ theme_override_font_sizes/font_size = 31
 text = "total exp : "
 
 [node name="cars destroyed" type="Label" parent="Control"]
+layout_mode = 0
 offset_left = 14.0
 offset_top = -313.0
 offset_right = 495.0
