@@ -13,6 +13,7 @@ func death():
 	explosion.max_speed = game_manager.max_scroll_speed
 	explosion.global_position = global_position
 	game_manager.gain_exp(100)
+	game_manager.car_destroyed(1)
 	queue_free()
 
 func _physics_process(delta):

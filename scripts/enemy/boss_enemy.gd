@@ -12,12 +12,13 @@ var current_health: int = 3
 @onready var sprite2d = $Sprite2D
 var game_manager: GameManager
 
+
 var death_explosion = load("res://scenes/explosions/boss_explosion.tscn")
 
 func _ready():
 	target_position = Vector2(0, -280)
 	current_health = max_health
-
+	
 func _physics_process(delta):
 	var distance_to_target = global_position.distance_to(target_position)
 
@@ -34,7 +35,7 @@ func _physics_process(delta):
 func take_damage(damage: int):
 	print("boss took " + str(damage) + " damage, now at " + str(current_health) + " health")
 	sprite2d.damage()
-	current_health -= damage
+	current_health -= damage 
 	check_death()
 
 func check_death():
@@ -53,5 +54,6 @@ func death():
 	explosion.global_position = global_position
 	game_manager.stop_boss_fight()
 	game_manager.gain_exp(2000)
+	game_manager.gain_gears(3)
 	queue_free()
 	

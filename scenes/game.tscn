@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=16 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/progressBar.gd" id="5_u52id"]
 [ext_resource type="PackedScene" uid="uid://cfknhm7qylte8" path="res://scenes/boss_spawner.tscn" id="7_scg8u"]
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
+[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="11_y3u1n"]
+[ext_resource type="PackedScene" path="res://scenes/stats.tscn" id="12_4eabx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
 bg_color = Color(0.489622, 0.489622, 0.489622, 1)
@@ -65,6 +67,7 @@ offset_right = 304.0
 offset_bottom = -405.0
 
 [node name="color" type="ColorRect" parent="GameManager/main interface"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.131
@@ -87,12 +90,12 @@ offset_right = 591.0
 offset_bottom = 69.0
 
 [node name="Gear-removebg-preview" type="Sprite2D" parent="GameManager/main interface/HBoxContainer"]
-position = Vector2(19, 22)
+position = Vector2(-63, 10)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_f7axq")
 
 [node name="Preview(1)" type="Sprite2D" parent="GameManager/main interface"]
-position = Vector2(356, 34)
+position = Vector2(362, 44)
 scale = Vector2(0.07, 0.07)
 texture = ExtResource("3_04fng")
 
@@ -104,7 +107,6 @@ offset_bottom = -422.0
 alignment = 1
 
 [node name="label" type="Label" parent="GameManager/VBoxContainer"]
-z_index = 2
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
@@ -119,27 +121,28 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 8
 theme_override_fonts/font = ExtResource("2_q16mk")
 theme_override_font_sizes/font_size = 21
-text = "100 Miles/Hr"
+text = "100 Miles/Second"
 horizontal_alignment = 1
 
 [node name="gears" type="Label" parent="GameManager"]
-offset_left = 202.0
-offset_top = -472.0
-offset_right = 263.0
-offset_bottom = -431.0
+offset_left = 114.0
+offset_top = -485.0
+offset_right = 179.0
+offset_bottom = -444.0
 rotation = -0.00100438
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("2_q16mk")
 theme_override_font_sizes/font_size = 26
-text = "4"
+text = "gears"
 horizontal_alignment = 1
 
 [node name="exp" type="Label" parent="GameManager"]
-offset_left = -249.0
-offset_top = -495.0
-offset_right = -209.0
-offset_bottom = -472.0
+visible = false
+offset_left = -300.0
+offset_top = -466.0
+offset_right = -260.0
+offset_bottom = -443.0
 text = "exp"
 
 [node name="ProgressBar" type="ProgressBar" parent="GameManager"]
@@ -214,12 +217,37 @@ collision_mask = 6
 position = Vector2(1, -3)
 shape = SubResource("WorldBoundaryShape2D_ehnon")
 
+[node name="shop" parent="." instance=ExtResource("11_y3u1n")]
+
+[node name="open_shop" type="Button" parent="."]
+offset_left = 218.0
+offset_top = -486.0
+offset_right = 297.0
+offset_bottom = -424.0
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 20
+text = "shop"
+
+[node name="stats" parent="." instance=ExtResource("12_4eabx")]
+
+[node name="open_stats" type="Button" parent="."]
+offset_left = -263.0
+offset_top = -486.0
+offset_right = -182.0
+offset_bottom = -453.0
+theme_override_fonts/font = ExtResource("2_q16mk")
+theme_override_font_sizes/font_size = 20
+text = "stats
+"
+
 [connection signal="boss_ready" from="Spawners/BossSpawner" to="Spawners/EnemySpawner/RandomTimer" method="_on_boss_spawner_boss_ready"]
 [connection signal="boss_defeated" from="GameManager" to="Spawners/BossSpawner/BossRandomTimer" method="_on_game_manager_boss_defeated"]
 [connection signal="boss_defeated" from="GameManager" to="Spawners/EnemySpawner/RandomTimer" method="_on_game_manager_boss_defeated"]
 [connection signal="exp_gained" from="GameManager" to="GameManager/ProgressBar" method="_on_game_manager_exp_gained"]
 [connection signal="spawn_boss" from="GameManager" to="Spawners/BossSpawner" method="_on_game_manager_spawn_boss"]
 [connection signal="spawn_boss" from="GameManager" to="Spawners/EnemySpawner/RandomTimer" method="_on_game_manager_spawn_boss"]
+[connection signal="pressed" from="open_shop" to="shop" method="_on_open_shop_pressed"]
+[connection signal="pressed" from="open_stats" to="stats" method="_on_open_stats_pressed"]
 
 [editable path="Spawners/BossSpawner"]
 [editable path="Spawners/EnemySpawner"]
