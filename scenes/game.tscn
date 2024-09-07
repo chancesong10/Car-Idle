@@ -10,8 +10,8 @@
 [ext_resource type="Script" path="res://scripts/progressBar.gd" id="5_u52id"]
 [ext_resource type="PackedScene" uid="uid://cfknhm7qylte8" path="res://scenes/boss_spawner.tscn" id="7_scg8u"]
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
-[ext_resource type="PackedScene" uid="uid://benhcdg1yentl" path="res://scenes/shop.tscn" id="11_y3u1n"]
-[ext_resource type="PackedScene" uid="uid://cx8bkfmjntscc" path="res://scenes/stats.tscn" id="12_4eabx"]
+[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="11_y3u1n"]
+[ext_resource type="PackedScene" path="res://scenes/stats.tscn" id="12_4eabx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
 bg_color = Color(0.489622, 0.489622, 0.489622, 1)
