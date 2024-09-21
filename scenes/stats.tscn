@@ -100,6 +100,7 @@ offset_left = 4.0
 offset_top = -698.0
 offset_right = 578.0
 offset_bottom = -578.0
+theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("2_jjapo")
 theme_override_font_sizes/font_size = 50
 text = "STATS

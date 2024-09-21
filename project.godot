@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Car Idle"
 run/main_scene="res://scenes/game.tscn"
-config/features=PackedStringArray("4.2", "Mobile")
+config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"
 
 [display]
@@ -26,6 +26,10 @@ window/handheld/orientation=1
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 

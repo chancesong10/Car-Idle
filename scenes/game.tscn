@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=18 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]
@@ -10,8 +10,10 @@
 [ext_resource type="Script" path="res://scripts/progressBar.gd" id="5_u52id"]
 [ext_resource type="PackedScene" uid="uid://cfknhm7qylte8" path="res://scenes/boss_spawner.tscn" id="7_scg8u"]
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
-[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="11_y3u1n"]
-[ext_resource type="PackedScene" path="res://scenes/stats.tscn" id="12_4eabx"]
+[ext_resource type="PackedScene" uid="uid://benhcdg1yentl" path="res://scenes/shop.tscn" id="11_y3u1n"]
+[ext_resource type="PackedScene" uid="uid://cx8bkfmjntscc" path="res://scenes/stats.tscn" id="12_4eabx"]
+[ext_resource type="StyleBox" uid="uid://pe8mwcy04352" path="res://assets/backgrounds/menushop.tres" id="12_y3l5e"]
+[ext_resource type="StyleBox" uid="uid://b18tee3mkgeft" path="res://assets/backgrounds/hovermenushop.tres" id="13_ke302"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uteed"]
 bg_color = Color(0.489622, 0.489622, 0.489622, 1)
@@ -125,10 +127,10 @@ text = "100 Miles/Second"
 horizontal_alignment = 1
 
 [node name="gears" type="Label" parent="GameManager"]
-offset_left = 114.0
-offset_top = -485.0
-offset_right = 179.0
-offset_bottom = -444.0
+offset_left = 119.0
+offset_top = -497.0
+offset_right = 184.0
+offset_bottom = -456.0
 rotation = -0.00100438
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
@@ -214,18 +216,31 @@ collision_layer = 6
 collision_mask = 6
 
 [node name="TopCollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopBoundary"]
+visible = false
 position = Vector2(1, -3)
 shape = SubResource("WorldBoundaryShape2D_ehnon")
 
 [node name="shop" parent="." instance=ExtResource("11_y3u1n")]
 
 [node name="open_shop" type="Button" parent="."]
-offset_left = 218.0
-offset_top = -486.0
-offset_right = 297.0
-offset_bottom = -424.0
+offset_left = 197.0
+offset_top = -466.0
+offset_right = 293.0
+offset_bottom = -406.0
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("2_q16mk")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = ExtResource("12_y3l5e")
+theme_override_styles/disabled_mirrored = ExtResource("13_ke302")
+theme_override_styles/disabled = ExtResource("13_ke302")
+theme_override_styles/hover_pressed_mirrored = ExtResource("13_ke302")
+theme_override_styles/hover_pressed = ExtResource("13_ke302")
+theme_override_styles/hover_mirrored = ExtResource("13_ke302")
+theme_override_styles/hover = ExtResource("12_y3l5e")
+theme_override_styles/pressed_mirrored = ExtResource("13_ke302")
+theme_override_styles/pressed = ExtResource("13_ke302")
+theme_override_styles/normal_mirrored = ExtResource("12_y3l5e")
+theme_override_styles/normal = ExtResource("12_y3l5e")
 text = "shop"
 
 [node name="stats" parent="." instance=ExtResource("12_4eabx")]

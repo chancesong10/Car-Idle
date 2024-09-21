@@ -2,24 +2,26 @@ extends CanvasLayer
 
 
 @onready var game_manager = %GameManager
-@onready var label_item = $Control/item
-@onready var label_description = $Control/description
-@onready var label_price = $Control/price
+@onready var label_item = $Panel/Control/item
+@onready var label_description = $Panel/Control/description
+@onready var label_price = $Panel/Control/price
+@onready var title: Label = $Panel/Control/title
 
 
 
-var engine_multiplier = 2
-var currItem = 0
-var select = 0
-var price_engine = 1000
-var price_damage = 10000
+
+var engine_multiplier : int = 2
+var currItem := 0
+var select := 0
+var price_engine := 1000
+var price_damage := 10000
 
 func _ready():
 	switch_item(currItem)
-	get_node("Control/engine").play("engine")
+	get_node("Panel/Control/engine").play("engine")
 
 
-func switch_item(select):
+func switch_item(select) -> void :
 	for i in range(game_manager.upgrades.size()):
 		if select == i:
 			currItem = select
@@ -27,27 +29,32 @@ func switch_item(select):
 			currItem = select
 			if currItem == 0:
 				update_engine()
-				get_node("Control/engine").play("engine")
-				get_node("Control/explosive_bumper").play("nothing")
+				get_node("Panel/Control/engine").play("engine")
+				get_node("Panel/Control/explosive_bumper").play("nothing")
 			elif currItem == 1:
 				update_damage()
-				get_node("Control/engine").play("nothing")
-				get_node("Control/explosive_bumper").play("explosive_bumper")
+				get_node("Panel/Control/engine").play("nothing")
+				get_node("Panel/Control/explosive_bumper").play("explosive_bumper")
+			
+
+
 			
 func _process(delta):
 	pass
 
-var button = 0
+var open = false
 func _on_open_shop_pressed():
-	if button == 0:
+	if open == false:
 		get_node("Anim").play("move")
-		button = 1
+		open = true
+	else: 
+		get_node("Anim").play("move_away")
+		open = false
 
 func _on_close_pressed():
-	button = 1
-	if button == 1:
+	if open == true:
 		get_node("Anim").play("move_away")
-		button = 0
+		open = false
 	print("extra damage:" + str(game_manager.extra_damage))
 	
 
