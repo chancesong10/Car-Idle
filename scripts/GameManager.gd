@@ -130,7 +130,7 @@ func upgrade_damage():
 				miles -= 10000 * 10
 				return true
 			else:
-				return false 
+				return false
 				
 
 var upgrades = {
@@ -142,5 +142,10 @@ var upgrades = {
 		"Name": "explosive bumpers",
 		"Des": "increases damage by 1"
 	},
+	2: {
+		"Name": "Bigger gears",
+		"Des": "increases gear drop rate by 1"
+		
+		}
 	
 } 
