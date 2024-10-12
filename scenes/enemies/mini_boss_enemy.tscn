@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://d27gdluvtlvpa"]
+
+[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="1_b7nhe"]
+[ext_resource type="Script" path="res://scripts/enemy/mini_boss_enemy.gd" id="2_68fnl"]
+[ext_resource type="Script" path="res://scripts/enemy/mini_boss_timer.gd" id="3_xrsvr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ru43"]
+size = Vector2(29, 68)
+
+[node name="MiniBossEnemy" instance=ExtResource("1_b7nhe")]
+script = ExtResource("2_68fnl")
+
+[node name="Sprite2D" parent="." index="0"]
+region_rect = Rect2(126, 187, 35, 68)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_0ru43")
+
+[node name="Timer" type="Timer" parent="." index="2"]
+autostart = true
+script = ExtResource("3_xrsvr")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="Timer" method="_on_timeout"]

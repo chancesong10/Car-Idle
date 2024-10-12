@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cx8bkfmjntscc"]
+[gd_scene load_steps=8 format=3 uid="uid://wmkg3m6ew7j2"]
 
 [ext_resource type="Script" path="res://scenes/stats.gd" id="1_mxx34"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_jjapo"]

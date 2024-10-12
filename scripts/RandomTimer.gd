@@ -13,8 +13,9 @@ func random_start():
 	start()
 
 func _on_timeout() -> void:
-	if not one_shot:
-		random_start()
+	paused = true
+	#if not one_shot:
+		#random_start()
 
 func _on_game_manager_boss_defeated():
 	paused = false
