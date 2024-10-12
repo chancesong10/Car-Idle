@@ -1,32 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://ckn7gqt0ai768"]
+[gd_scene load_steps=5 format=3 uid="uid://ckn7gqt0ai768"]
 
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_swnlh"]
 [ext_resource type="Texture2D" uid="uid://dunocd22lxugn" path="res://assets/cars.png" id="1_wdlx5"]
-
-[sub_resource type="GDScript" id="GDScript_l03h4"]
-script/source = "extends CharacterBody2D
-
-#@onready var joystick = $\"../Joystick\"
-@onready var joystick = $Joystick
-
-var SPEED = 1500.0
-var push_force = 500.0
-
-func _physics_process(delta):
-	var direction = joystick.posVector
-	
-	if direction:
-		velocity = direction * SPEED
-	else:
-		velocity = Vector2(0,0)
-
-	var collision = move_and_collide(velocity * delta)
-	# move_and_slide()
-	if collision:
-		var collider = collision.get_collider()
-		if collider is CarEnemy:
-			#print(\"applying push\")
-			collider.velocity = -collision.get_normal() * push_force
-"
+[ext_resource type="Script" path="res://scripts/PlayerSprite.gd" id="3_k3ng1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ughw8"]
 radius = 12.0
@@ -36,12 +12,13 @@ height = 48.0
 scale = Vector2(2, 2)
 collision_mask = 7
 motion_mode = 1
-script = SubResource("GDScript_l03h4")
+script = ExtResource("1_swnlh")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_wdlx5")
 region_enabled = true
 region_rect = Rect2(233, 100, 29, 48)
+script = ExtResource("3_k3ng1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_ughw8")

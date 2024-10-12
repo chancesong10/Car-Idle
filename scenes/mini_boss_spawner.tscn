@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfeh2g2w73lht"]
+
+[ext_resource type="PackedScene" uid="uid://cu6bqh4grus3b" path="res://scenes/spawner.tscn" id="1_7olg4"]
+[ext_resource type="Script" path="res://scripts/mini_boss_spawner.gd" id="2_fxy1k"]
+
+[node name="MiniBossSpawner" instance=ExtResource("1_7olg4")]
+script = ExtResource("2_fxy1k")
