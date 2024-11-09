@@ -160,3 +160,28 @@ func _on_special_shop_pressed() -> void:
 func _on_magic_pressed() -> void:
 	currShop = 2
 	switch_shop(currShop)
+
+
+func _on_upgrade_fuel_pressed():
+	game_manager.upgrade_fuel()
+	
+		
+	game_manager.base_miles_per_second += 5
+	
+
+
+
+func _on_upgrade_cpu_pressed():
+	pass # Replace with function body.
+	
+
+
+
+
+func _on_upgrade_plating_pressed():
+	pass # Replace with function body.
+
+
+
+func _on_upgrade_parts_pressed():
+	pass # Replace with function body.

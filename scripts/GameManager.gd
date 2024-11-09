@@ -15,7 +15,7 @@ var level_multiply = 1
 var current_level = 1
 var player_exp = 1
 var miles = 0
-var base_miles_per_second = 1
+var base_miles_per_second = 9
 var max_scroll_speed = 30
 var exp_total = 0
 var exp_req = get_req_exp(current_level + 1)
@@ -132,6 +132,16 @@ func upgrade_damage():
 			else:
 				return false
 				
+var fuel_level = 1			
+func upgrade_fuel():
+	match fuel_level:
+		1:
+			if miles >= 50:
+				base_miles_per_second += 5
+				miles -= 50
+				return true
+			else:
+				return false 
 
 var upgrades = {
 	0: {
