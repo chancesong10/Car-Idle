@@ -4,8 +4,10 @@ class_name CarEnemy
 
 @onready var sprite_2d = $Sprite2D
 
-@export var move_speed = 500
+@export var BASE_SPEED = 500
 @export var exp_gain = 100
+@export var MAX_HEALTH = 100
+@export var BASE_ARMOR = 0
 var push_force = 500
 #@onready var enemy = $"."
 
@@ -16,7 +18,7 @@ var health = 100
 var armor = 0
 
 func _ready():
-	velocity = Vector2(0, 200).normalized() * move_speed
+	velocity = Vector2(0, 200).normalized() * BASE_SPEED
 
 func death():
 	var explosion = death_explosion.instantiate()
@@ -26,6 +28,7 @@ func death():
 	explosion.global_position = global_position
 	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
+	#HitStopManager.hit_stop_short()
 	queue_free()
 
 func death_animation():
@@ -36,17 +39,16 @@ func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 		
 	if collision: 
-		#print("collided")
 		var collider = collision.get_collider()
-		if collider is CarEnemy:
-			#print("applying push")
-			collider.take_damage(100)
-			collider.velocity = -collision.get_normal() * push_force
 		if collider is Player:
+			pass
+		else:
 			velocity = velocity.bounce(collision.get_normal()) * 0.7
-			death_animation()
-			await get_tree().create_timer(1).timeout
-			death()
+			if collider is CarEnemy:
+				#print("applying push")
+				collider.take_damage(MAX_HEALTH)
+				collider.velocity = -collision.get_normal() * push_force
+		
 	rotation += rotation_speed * delta
 
 func take_damage(damage: int):

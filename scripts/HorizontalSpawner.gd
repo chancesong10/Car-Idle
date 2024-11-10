@@ -1,24 +1,27 @@
 extends "res://scripts/Spawner.gd"
 @onready var game_manager = %GameManager
+@onready var random_timer: Timer = $RandomTimer
 
 @export var spawn_radius = 180.0
 
 const carScenes = {
 	"blue": preload("res://scenes/enemies/blue_enemy.tscn"),
 	"white": preload("res://scenes/enemies/enemy.tscn"),
-	"truck": preload("res://scenes/enemies/mini_boss_enemy.tscn")
+	"missile_truck": preload("res://scenes/enemies/mini_boss_enemy.tscn")
 }
 
 func _ready():
-	spawn()
+	random_timer.start()
+	
 
 func selectNextSpawnling():
 	var random_float = randf()
-	if random_float < 0.8:
+	if random_float < 0.7:
 		next_enemy = carScenes["white"]
-	else:
+	elif random_float < 0.9:
 		next_enemy = carScenes["blue"]
-	#next_enemy = carScenes["truck"]
+	else:
+		next_enemy = carScenes["missile_truck"]
 
 func spawn():
 	selectNextSpawnling()

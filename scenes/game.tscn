@@ -51,6 +51,7 @@ position = Vector2(0, -528)
 
 [node name="BossRandomTimer" parent="Spawners/BossSpawner" index="0"]
 autostart = true
+min_wait_time = 1
 
 [node name="EnemySpawner" parent="Spawners" instance=ExtResource("1_o0dur")]
 position = Vector2(0, -528)

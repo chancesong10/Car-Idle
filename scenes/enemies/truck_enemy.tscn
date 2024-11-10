@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://yt8idg3dodte"]
+
+[ext_resource type="PackedScene" uid="uid://chf7wttpfv07i" path="res://scenes/enemies/enemy.tscn" id="1_1w8yq"]
+[ext_resource type="Script" path="res://scripts/enemy/truck_enemy.gd" id="2_d4tvg"]
+
+[node name="TruckEnemy" instance=ExtResource("1_1w8yq")]
+script = ExtResource("2_d4tvg")
+BASE_SPEED = 500
+exp_gain = 100
+MAX_HEALTH = 100
+BASE_ARMOR = 0

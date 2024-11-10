@@ -8,7 +8,7 @@ class_name Player
 var SPEED = 3000.0
 var push_force = 500.0
 var health = 100
-var armor = 0
+@export var armor = 0
 
 func _physics_process(delta):
 	var direction = joystick.posVector
@@ -22,10 +22,12 @@ func _physics_process(delta):
 	# move_and_slide()
 	if collision:
 		var collider = collision.get_collider()
+		print("collision detected by Player")
 		if collider is CarEnemy:
 			#print("applying push")
 			collider.velocity = -collision.get_normal() * push_force
-			#CarEnemy.
+			if collider.BASE_ARMOR <= armor:
+				collider.take_damage(collider.MAX_HEALTH)
 
 func take_damage(damage_amount: int):
 	health -= clamp(damage_amount - armor, 0, INF)
