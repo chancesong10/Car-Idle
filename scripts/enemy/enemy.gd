@@ -5,12 +5,15 @@ class_name CarEnemy
 @onready var sprite_2d = $Sprite2D
 
 @export var move_speed = 500
+@export var exp_gain = 100
 var push_force = 500
 #@onready var enemy = $"."
 
 var game_manager
 var death_explosion = preload("res://scenes/explosions/explosion.tscn")
 var rotation_speed = 0
+var health = 100
+var armor = 0
 
 func _ready():
 	velocity = Vector2(0, 200).normalized() * move_speed
@@ -18,10 +21,10 @@ func _ready():
 func death():
 	var explosion = death_explosion.instantiate()
 	get_tree().root.add_child(explosion)
-	explosion.speed = game_manager.total_miles_per_second
-	explosion.max_speed = game_manager.max_scroll_speed
+	explosion.speed = game_manager.current_miles_per_second
+	explosion.max_speed = game_manager.MAX_SCROLL_SPEED
 	explosion.global_position = global_position
-	game_manager.gain_exp(100)
+	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
 	queue_free()
 
@@ -34,16 +37,21 @@ func _physics_process(delta):
 		
 	if collision: 
 		#print("collided")
-		death_animation()
-		velocity = velocity.bounce(collision.get_normal()) * 0.7
 		var collider = collision.get_collider()
 		if collider is CarEnemy:
 			#print("applying push")
+			collider.take_damage(100)
 			collider.velocity = -collision.get_normal() * push_force
-		
-		await get_tree().create_timer(1).timeout
-		death()
+		if collider is Player:
+			velocity = velocity.bounce(collision.get_normal()) * 0.7
+			death_animation()
+			await get_tree().create_timer(1).timeout
+			death()
 	rotation += rotation_speed * delta
 
-	
-#func _on_body_entered(body):	
+func take_damage(damage: int):
+	health -= damage
+	if health <= 0:
+		death_animation()
+		await get_tree().create_timer(1).timeout
+		death()

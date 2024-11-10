@@ -116,7 +116,7 @@ func _on_close_pressed():
 	
 
 func update_engine_text():
-	label_item.text = "V" + str(game_manager.engine_type) + " Engine"
+	label_item.text = "V" + str(game_manager.engine_level) + " Engine"
 	label_description.text = "x2 Miles/Second"
 	label_price.text = str(price_engine) + " M"
 
@@ -127,7 +127,7 @@ func update_damage_text():
 
 func _on_purchase_pressed():
 	if currItem == 0 and game_manager.upgrade_engine():
-		game_manager.engine_type += 1
+		game_manager.engine_level += 1
 		price_engine = price_engine * 20
 		update_engine_text()
 	elif currItem == 1 and game_manager.upgrade_damage():

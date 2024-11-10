@@ -27,7 +27,7 @@ func _on_open_stats_pressed():
 		button = 1
 	current_damage.text = "Current Dammage :  " + str(game_manager.current_extra_damage + 1)
 	total_miles.text = "Total Miles Traveled :  "  + str(snapped((game_manager.total_miles), 1))
-	miles_multiplied.text = "miles multiplier :  " + str(game_manager.engine_multiplier * game_manager.level_multiply)
+	miles_multiplied.text = "miles multiplier :  " + str(game_manager.engine_multiplier * game_manager.level_multiplier)
 	total_exp.text = "total experience gained :  " + str(snapped((game_manager.exp_total), 1))
 	cars_destroyed.text = "total cars destroyed :  " + str(game_manager.cars_destroyed_total)
 	

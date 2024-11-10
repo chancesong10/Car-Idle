@@ -9,8 +9,8 @@ func death():
 		explosion.in_place = true
 	
 	get_tree().root.add_child(explosion)
-	explosion.speed = game_manager.total_miles_per_second
-	explosion.max_speed = game_manager.max_scroll_speed
+	explosion.speed = game_manager.current_miles_per_second
+	explosion.max_speed = game_manager.MAX_SCROLL_SPEED
 	explosion.global_position = global_position
 	game_manager.gain_exp(100)
 	game_manager.car_destroyed(1)

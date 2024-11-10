@@ -14,10 +14,10 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ogeug"]
 bg_color = Color(0.710058, 0.56327, 0.500231, 1)
-border_width_left = 7
-border_width_top = 7
-border_width_right = 7
-border_width_bottom = 7
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mt0lt"]

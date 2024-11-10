@@ -10,26 +10,36 @@ signal boss_defeated()
 @onready var labelHR = $"VBoxContainer/Miles per hr"
 @onready var labelGears = $gears
 
+const MAX_SCROLL_SPEED = 30
+
 signal exp_gained(growth_data)
-var level_multiply = 1
+var level_multiplier = 1
 var current_level = 1
 var player_exp = 1
-var miles = 0
-var base_miles_per_second = 1
-var max_scroll_speed = 30
 var exp_total = 0
 var exp_req = get_req_exp(current_level + 1)
-var total_miles_per_second = 0
-var engine_type = 1
-var current_boss = 0
-var boss_fight_active = false
+
+var miles = 0
+var base_miles_per_second = 1
+var current_miles_per_second = 0
+
+var engine_level = 1
 var engine_multiplier = 1
+
 var extra_damage = 0 
 var current_extra_damage = 0
+
+# stats
 var total_miles = 0
 var cars_destroyed_total = 0
+
 var gears = 0
+
+var current_boss = 0
+var boss_fight_active = false
+
 @onready var shop_variables = $"../shop"
+
 
 func update_current_boss():
 	current_boss += 1
@@ -38,20 +48,20 @@ func update_current_boss():
 
 func update_score(delta):
 	if boss_fight_active == false:
-		total_miles_per_second = base_miles_per_second * level_multiply * engine_multiplier
-		miles += delta * total_miles_per_second * level_multiply * engine_multiplier
-		total_miles += delta * total_miles_per_second * level_multiply * engine_multiplier
-		gain_exp(total_miles_per_second * delta)
+		current_miles_per_second = base_miles_per_second * level_multiplier * engine_multiplier
+		miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
+		total_miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
+		gain_exp(current_miles_per_second * delta)
 		
 		# boss fight triggers
-		if total_miles_per_second >= 10 and current_boss == 0:
+		if current_miles_per_second >= 10 and current_boss == 0:
 			update_current_boss()
-		#if total_miles_per_second >= 30 and current_boss == 1:
+		#if current_miles_per_second >= 30 and current_boss == 1:
 			#pass
 		
 func update_score_ui():
 	label.text = str(snapped(miles, 1)) 
-	labelHR.text = str(total_miles_per_second) + " miles/second"
+	labelHR.text = str(current_miles_per_second) + " miles/second"
 	labelLevel.text = str(current_level)
 	labelEXP.text = str(snapped(exp_total, 1))
 	labelGears.text = str(gears)
@@ -66,7 +76,7 @@ func get_req_exp(level):
 func level_up():
 		current_level += 1
 		exp_req = get_req_exp(current_level + 1)
-		level_multiply += 0.1
+		level_multiplier += 0.1
 
 func gain_exp(amount):
 	exp_total += amount
@@ -90,7 +100,7 @@ func gain_gears(amount_gears):
 	gears += amount_gears
 	
 func upgrade_engine():
-	match engine_type:
+	match engine_level:
 		1:
 			if miles >= 1000:
 				miles -= 1000

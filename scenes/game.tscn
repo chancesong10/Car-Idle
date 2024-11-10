@@ -11,8 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cfknhm7qylte8" path="res://scenes/boss_spawner.tscn" id="7_scg8u"]
 [ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
 [ext_resource type="PackedScene" uid="uid://benhcdg1yentl" path="res://scenes/shop.tscn" id="11_y3u1n"]
-
-[ext_resource type="PackedScene" uid="uid://cx8bkfmjntscc" path="res://scenes/stats.tscn" id="12_4eabx"]
+[ext_resource type="PackedScene" uid="uid://wmkg3m6ew7j2" path="res://scenes/stats.tscn" id="12_4eabx"]
 [ext_resource type="StyleBox" uid="uid://pe8mwcy04352" path="res://assets/backgrounds/menushop.tres" id="12_y3l5e"]
 [ext_resource type="StyleBox" uid="uid://b18tee3mkgeft" path="res://assets/backgrounds/hovermenushop.tres" id="13_ke302"]
 
@@ -223,7 +222,6 @@ shape = SubResource("WorldBoundaryShape2D_ehnon")
 one_way_collision_margin = 10.0
 
 [node name="shop" parent="." instance=ExtResource("11_y3u1n")]
-visible = false
 
 [node name="open_shop" type="Button" parent="."]
 offset_left = 197.0
@@ -247,7 +245,6 @@ theme_override_styles/normal = ExtResource("12_y3l5e")
 text = "shop"
 
 [node name="stats" parent="." instance=ExtResource("12_4eabx")]
-visible = false
 
 [node name="open_stats" type="Button" parent="."]
 offset_left = -263.0

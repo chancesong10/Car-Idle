@@ -9,16 +9,16 @@ const carScenes = {
 	"truck": preload("res://scenes/enemies/mini_boss_enemy.tscn")
 }
 
-#func _ready():
-	#spawn()
+func _ready():
+	spawn()
 
 func selectNextSpawnling():
-	#var random_float = randf()
-	#if random_float < 0.8:
-		#next_enemy = carScenes["white"]
-	#else:
-		#next_enemy = carScenes["blue"]
-	next_enemy = carScenes["truck"]
+	var random_float = randf()
+	if random_float < 0.8:
+		next_enemy = carScenes["white"]
+	else:
+		next_enemy = carScenes["blue"]
+	#next_enemy = carScenes["truck"]
 
 func spawn():
 	selectNextSpawnling()

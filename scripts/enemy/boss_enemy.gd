@@ -48,7 +48,7 @@ func death():
 	print(explosion)
 	explosion.in_place = true
 	explosion.scale *= 2
-	explosion.max_speed = game_manager.max_scroll_speed
+	explosion.max_speed = game_manager.MAX_SCROLL_SPEED
 	get_tree().root.add_child(explosion)
 	
 	explosion.global_position = global_position

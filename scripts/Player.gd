@@ -25,6 +25,7 @@ func _physics_process(delta):
 		if collider is CarEnemy:
 			#print("applying push")
 			collider.velocity = -collision.get_normal() * push_force
+			#CarEnemy.
 
 func take_damage(damage_amount: int):
 	health -= clamp(damage_amount - armor, 0, INF)

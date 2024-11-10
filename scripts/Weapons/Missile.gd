@@ -2,7 +2,7 @@ extends Area2D
 class_name Missile
 
 var speed = 10
-var missile_damage = 1
+var missile_damage = 50
 
 func _process(delta):
 	position.y += speed
