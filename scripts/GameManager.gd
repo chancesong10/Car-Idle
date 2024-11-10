@@ -26,7 +26,7 @@ var current_miles_per_second = 0
 var engine_level = 1
 var engine_multiplier = 1
 
-var extra_damage = 0 
+var extra_damage = 0
 var current_extra_damage = 0
 
 # stats
@@ -60,7 +60,7 @@ func update_score(delta):
 			#pass
 		
 func update_score_ui():
-	label.text = str(snapped(miles, 1)) 
+	label.text = str(snapped(miles, 1))
 	labelHR.text = str(current_miles_per_second) + " miles/second"
 	labelLevel.text = str(current_level)
 	labelEXP.text = str(snapped(exp_total, 1))
@@ -104,7 +104,7 @@ func upgrade_engine():
 		1:
 			if miles >= 1000:
 				miles -= 1000
-				engine_multiplier = engine_multiplier * 2 
+				engine_multiplier = engine_multiplier * 2
 				return true
 			else:
 				return false
@@ -118,11 +118,11 @@ func upgrade_engine():
 		3:
 			if miles >= (1000 * 20 * 20):
 				miles -= (1000 * 20 * 20)
-				engine_multiplier = engine_multiplier * 2	
+				engine_multiplier = engine_multiplier * 2
 				return true
 			else:
 				return false
-		_: 
+		_:
 			return false
 
 func upgrade_damage():
@@ -133,7 +133,7 @@ func upgrade_damage():
 				miles -= 10000
 				return true
 			else:
-				return false 
+				return false
 		2:
 			if miles >= 10000 * 10:
 				current_extra_damage += 1
@@ -142,11 +142,21 @@ func upgrade_damage():
 			else:
 				return false
 				
+var fuel_level = 1
+func upgrade_fuel():
+	match fuel_level:
+		1:
+			if miles >= 50:
+				base_miles_per_second += 5
+				miles -= 50
+				return true
+			else:
+				return false
 
 var upgrades = {
 	0: {
 		"Name": "engine",
-		"Des": "increases miles/second by 100%" 
+		"Des": "increases miles/second by 100%"
 	},
 	1: {
 		"Name": "explosive bumpers",
@@ -158,4 +168,4 @@ var upgrades = {
 		
 		}
 	
-} 
+}

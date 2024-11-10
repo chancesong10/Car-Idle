@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://benhcdg1yentl"]
+[gd_scene load_steps=37 format=3 uid="uid://benhcdg1yentl"]
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="1_v4us1"]
 [ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="2_hoah7"]
@@ -7,10 +7,17 @@
 [ext_resource type="Texture2D" uid="uid://ikxvkelxnsyp" path="res://assets/bump-removebg-preview.png" id="4_bausb"]
 [ext_resource type="StyleBox" uid="uid://cudufiw75spqq" path="res://assets/backgrounds/leftandright.tres" id="4_pnorj"]
 [ext_resource type="StyleBox" uid="uid://cugi8krf5k5ig" path="res://assets/backgrounds/hoverleftandright.tres" id="5_5af78"]
+[ext_resource type="Texture2D" uid="uid://dgk6gg8ki4rw5" path="res://assets/NameBack@4x.png" id="9_4h4ym"]
 [ext_resource type="StyleBox" uid="uid://b18tee3mkgeft" path="res://assets/backgrounds/hovermenushop.tres" id="9_a8124"]
 [ext_resource type="StyleBox" uid="uid://btoumtjfbwi7u" path="res://assets/backgrounds/shops.tres" id="9_qgbad"]
+[ext_resource type="StyleBox" uid="uid://pe8mwcy04352" path="res://assets/backgrounds/menushop.tres" id="10_cg6gj"]
 [ext_resource type="StyleBox" uid="uid://diwpt4bdv6ty3" path="res://assets/backgrounds/hovershops.tres" id="10_jfwd4"]
+[ext_resource type="Texture2D" uid="uid://b6kbd6sdkb8wd" path="res://assets/Icon14_26.png" id="11_4qrcx"]
 [ext_resource type="Texture2D" uid="uid://hsd2ag6ee8hb" path="res://assets/gear-removebg-preview.png" id="12_88nbd"]
+[ext_resource type="Texture2D" uid="uid://b2dhq54u4igem" path="res://assets/Icon14_22.png" id="12_j5its"]
+[ext_resource type="Texture2D" uid="uid://6dnlid3unf22" path="res://assets/Icon14_32.png" id="13_6523o"]
+[ext_resource type="Texture2D" uid="uid://b2cdyomboyy5j" path="res://assets/Icon14_29.png" id="14_0c316"]
+[ext_resource type="Texture2D" uid="uid://gopr11navb8d" path="res://assets/Icon14_34.png" id="15_114g2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ogeug"]
 bg_color = Color(0.710058, 0.56327, 0.500231, 1)
@@ -54,6 +61,8 @@ VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_u6ht8")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_jifco")
 VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_lgd61")
 VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_7qqwr")
+
+[sub_resource type="Theme" id="Theme_8pqcs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3ewq"]
 bg_color = Color(0.737255, 0.2, 0.286275, 1)
@@ -326,10 +335,10 @@ text = "upgrades"
 [node name="briefcaseUpgrades" type="ScrollContainer" parent="Panel/Control"]
 visible = false
 layout_mode = 0
-offset_left = 78.0
-offset_top = 258.0
-offset_right = 502.0
-offset_bottom = 666.0
+offset_left = 77.0
+offset_top = 275.0
+offset_right = 501.0
+offset_bottom = 683.0
 theme = SubResource("Theme_n57t2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/Control/briefcaseUpgrades"]
@@ -337,41 +346,269 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ColorRect" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
+[node name="fuel" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
 layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+theme = SubResource("Theme_8pqcs")
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
 
-[node name="ColorRect2" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+[node name="upgrade fuel" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.31
+anchor_right = 0.819
+anchor_bottom = 0.812
+offset_left = 7.43997
+offset_top = -11.0
+offset_right = 51.744
+offset_bottom = 0.799995
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_styles/focus = ExtResource("10_cg6gj")
+theme_override_styles/disabled_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/disabled = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed = ExtResource("10_cg6gj")
+theme_override_styles/hover_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover = ExtResource("10_cg6gj")
+theme_override_styles/pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/pressed = ExtResource("10_cg6gj")
+theme_override_styles/normal_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/normal = ExtResource("10_cg6gj")
+text = "PURCHASE
+50M"
 
-[node name="ColorRect3" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+[node name="fuel icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+position = Vector2(58, 50)
+scale = Vector2(2.34375, 1.96875)
+texture = ExtResource("11_4qrcx")
 
-[node name="ColorRect4" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+[node name="title fuel" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 15.0
+offset_right = 312.0
+offset_bottom = 40.0
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 26
+text = "STRONGER GEARS"
 
-[node name="ColorRect5" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+[node name="description fuel" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 279.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 14
+text = "increases speed by 5 m/h"
 
-[node name="ColorRect6" type="ColorRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
+[node name="cpu" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
 layout_mode = 2
-size_flags_horizontal = 3
-color = Color(0.754385, 0.526629, 0.379573, 1)
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
+
+[node name="upgrade cpu" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.31
+anchor_right = 0.819
+anchor_bottom = 0.812
+offset_left = 7.43997
+offset_top = -11.0
+offset_right = 51.744
+offset_bottom = 0.799995
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_styles/focus = ExtResource("10_cg6gj")
+theme_override_styles/disabled_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/disabled = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed = ExtResource("10_cg6gj")
+theme_override_styles/hover_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover = ExtResource("10_cg6gj")
+theme_override_styles/pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/pressed = ExtResource("10_cg6gj")
+theme_override_styles/normal_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/normal = ExtResource("10_cg6gj")
+text = "PURCHASE
+100m"
+
+[node name="title cpu" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 15.0
+offset_right = 312.0
+offset_bottom = 40.0
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 26
+text = "Smarter Cpu"
+
+[node name="description cpu" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 279.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 14
+text = "increases miles gained by
+destroying other cars by 10
+miles"
+
+[node name="cpu icon maybe" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu"]
+visible = false
+position = Vector2(61, 50)
+scale = Vector2(2.625, 2.10938)
+texture = ExtResource("12_j5its")
+
+[node name="cpu icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu"]
+position = Vector2(60, 48)
+scale = Vector2(1.90625, 1.78125)
+texture = ExtResource("13_6523o")
+
+[node name="plating" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
+layout_mode = 2
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
+
+[node name="upgrade plating" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/plating"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.31
+anchor_right = 0.819
+anchor_bottom = 0.812
+offset_left = 7.43997
+offset_top = -11.0
+offset_right = 51.744
+offset_bottom = 0.799995
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_styles/focus = ExtResource("10_cg6gj")
+theme_override_styles/disabled_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/disabled = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed = ExtResource("10_cg6gj")
+theme_override_styles/hover_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover = ExtResource("10_cg6gj")
+theme_override_styles/pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/pressed = ExtResource("10_cg6gj")
+theme_override_styles/normal_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/normal = ExtResource("10_cg6gj")
+text = "PURCHASE
+150m"
+
+[node name="title plating" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/plating"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 15.0
+offset_right = 312.0
+offset_bottom = 40.0
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 26
+text = "firmer plating"
+
+[node name="description plating" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/plating"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 279.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 14
+text = "increases armor by 10.
+allows you to ram stronger
+enemies"
+
+[node name="plating icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/plating"]
+position = Vector2(60, 53)
+scale = Vector2(1.92187, 1.67188)
+texture = ExtResource("14_0c316")
+
+[node name="optomized parts" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
+layout_mode = 2
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
+
+[node name="upgrade parts" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.31
+anchor_right = 0.819
+anchor_bottom = 0.812
+offset_left = 7.43997
+offset_top = -11.0
+offset_right = 51.744
+offset_bottom = 0.799995
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_styles/focus = ExtResource("10_cg6gj")
+theme_override_styles/disabled_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/disabled = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover_pressed = ExtResource("10_cg6gj")
+theme_override_styles/hover_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/hover = ExtResource("10_cg6gj")
+theme_override_styles/pressed_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/pressed = ExtResource("10_cg6gj")
+theme_override_styles/normal_mirrored = ExtResource("10_cg6gj")
+theme_override_styles/normal = ExtResource("10_cg6gj")
+text = "PURCHASE
+150m"
+
+[node name="title parts" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 15.0
+offset_right = 350.0
+offset_bottom = 40.0
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 26
+text = "optomized parts"
+
+[node name="description parts" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 279.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("2_hoah7")
+theme_override_font_sizes/font_size = 14
+text = "enhanced effiency, increasing
+acceleration by 2 M/h"
+
+[node name="parts icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts"]
+position = Vector2(60.5001, 49.25)
+scale = Vector2(1.53125, 1.42188)
+texture = ExtResource("15_114g2")
+
+[node name="TextureRect5" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
+layout_mode = 2
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+custom_minimum_size = Vector2(1, 100)
+layout_mode = 2
+texture = ExtResource("9_4h4ym")
+expand_mode = 3
 
 [node name="gear" type="Sprite2D" parent="Panel/Control"]
 position = Vector2(292.313, 412.75)
@@ -412,4 +649,8 @@ libraries = {
 [connection signal="pressed" from="Panel/Control/HBoxContainer/magic" to="." method="_on_magic_pressed"]
 [connection signal="pressed" from="Panel/Control/HBoxContainer/special shop" to="." method="_on_special_shop_pressed"]
 [connection signal="pressed" from="Panel/Control/HBoxContainer/upgrades" to="." method="_on_upgrades_pressed"]
+[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel/upgrade fuel" to="." method="_on_upgrade_fuel_pressed"]
+[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu/upgrade cpu" to="." method="_on_upgrade_cpu_pressed"]
+[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/plating/upgrade plating" to="." method="_on_upgrade_plating_pressed"]
+[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/upgrade parts" to="." method="_on_upgrade_parts_pressed"]
 [connection signal="pressed" from="Panel/close" to="." method="_on_close_pressed"]

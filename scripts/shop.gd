@@ -29,7 +29,7 @@ func _ready():
 	switch_shop(currShop)
 
 
-func switch_item_special_shop(select) -> void :
+func switch_item_special_shop(select):
 	title.text = "special shop"
 	purchase.visible = true
 	next.visible = true
@@ -62,7 +62,7 @@ func update_gear_text():
 	label_description.text = "increases gear drop rate"
 	label_price.text = str(price_engine) + " M"
 	
-func switch_shop(sel) -> void:
+func switch_shop(sel):
 	print("current shop" + str(currShop))
 	match currShop:
 		0: #UPGRADE SHOP
@@ -160,3 +160,25 @@ func _on_special_shop_pressed() -> void:
 func _on_magic_pressed() -> void:
 	currShop = 2
 	switch_shop(currShop)
+
+
+func _on_upgrade_fuel_pressed():
+	game_manager.upgrade_fuel()
+	
+
+
+
+func _on_upgrade_cpu_pressed():
+	pass # Replace with function body.
+	
+
+
+
+
+func _on_upgrade_plating_pressed():
+	pass # Replace with function body.
+
+
+
+func _on_upgrade_parts_pressed():
+	pass # Replace with function body.
