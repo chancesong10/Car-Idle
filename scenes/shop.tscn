@@ -346,14 +346,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="fuel" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
+[node name="gear" type="TextureRect" parent="Panel/Control/briefcaseUpgrades/VBoxContainer"]
 custom_minimum_size = Vector2(1, 100)
 layout_mode = 2
 theme = SubResource("Theme_8pqcs")
 texture = ExtResource("9_4h4ym")
 expand_mode = 3
 
-[node name="upgrade fuel" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+[node name="upgrade gear" type="Button" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/gear"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.69
@@ -379,12 +379,12 @@ theme_override_styles/normal = ExtResource("10_cg6gj")
 text = "PURCHASE
 50M"
 
-[node name="fuel icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+[node name="gear icon" type="Sprite2D" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/gear"]
 position = Vector2(58, 50)
 scale = Vector2(2.34375, 1.96875)
 texture = ExtResource("11_4qrcx")
 
-[node name="title fuel" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+[node name="title gear" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/gear"]
 layout_mode = 0
 offset_left = 108.0
 offset_top = 15.0
@@ -397,7 +397,7 @@ theme_override_fonts/font = ExtResource("2_hoah7")
 theme_override_font_sizes/font_size = 26
 text = "STRONGER GEARS"
 
-[node name="description fuel" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel"]
+[node name="description gear" type="Label" parent="Panel/Control/briefcaseUpgrades/VBoxContainer/gear"]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 40.0
@@ -649,7 +649,7 @@ libraries = {
 [connection signal="pressed" from="Panel/Control/HBoxContainer/magic" to="." method="_on_magic_pressed"]
 [connection signal="pressed" from="Panel/Control/HBoxContainer/special shop" to="." method="_on_special_shop_pressed"]
 [connection signal="pressed" from="Panel/Control/HBoxContainer/upgrades" to="." method="_on_upgrades_pressed"]
-[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/fuel/upgrade fuel" to="." method="_on_upgrade_fuel_pressed"]
+[connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/gear/upgrade gear" to="." method="_on_upgrade_fuel_pressed"]
 [connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/cpu/upgrade cpu" to="." method="_on_upgrade_cpu_pressed"]
 [connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/plating/upgrade plating" to="." method="_on_upgrade_plating_pressed"]
 [connection signal="pressed" from="Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/upgrade parts" to="." method="_on_upgrade_parts_pressed"]

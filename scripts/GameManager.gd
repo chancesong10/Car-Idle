@@ -41,6 +41,7 @@ var boss_fight_active = false
 @onready var shop_variables = $"../shop"
 
 
+
 func update_current_boss():
 	current_boss += 1
 	boss_fight_active = true
@@ -48,13 +49,14 @@ func update_current_boss():
 
 func update_score(delta):
 	if boss_fight_active == false:
-		current_miles_per_second = base_miles_per_second * level_multiplier * engine_multiplier
+		current_miles_per_second = (base_miles_per_second + production_gear()) * level_multiplier * engine_multiplier
 		miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
 		total_miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
 		gain_exp(current_miles_per_second * delta)
+		print(current_miles_per_second)
 		
 		# boss fight triggers
-		if current_miles_per_second >= 10 and current_boss == 0:
+		if current_miles_per_second >= 10000000 and current_boss == 0:
 			update_current_boss()
 		#if current_miles_per_second >= 30 and current_boss == 1:
 			#pass
@@ -74,9 +76,9 @@ func get_req_exp(level):
 	return round(pow(level, 2) + level * 100 + 1500)
 
 func level_up():
-		current_level += 1
-		exp_req = get_req_exp(current_level + 1)
-		level_multiplier += 0.1
+	current_level += 1
+	exp_req = get_req_exp(current_level + 1)
+	level_multiplier += 0.1
 
 func gain_exp(amount):
 	exp_total += amount
@@ -142,16 +144,25 @@ func upgrade_damage():
 			else:
 				return false
 				
-var fuel_level = 1
-func upgrade_fuel():
-	match fuel_level:
-		1:
-			if miles >= 50:
-				base_miles_per_second += 5
-				miles -= 50
-				return true
-			else:
-				return false
+
+var gear_basic_production = 0.1
+var gears_owned = 0
+
+func cost_gear():
+	return round((4 * pow(1.07, gears_owned)))
+ 
+func production_gear():
+	return (gear_basic_production * gears_owned)
+	
+var curr_cost_gear = 0
+func upgrade_gear():
+	if miles >= cost_gear():
+		curr_cost_gear = cost_gear()
+		miles -= curr_cost_gear
+		gears_owned += 1
+		return true
+	else:
+		return false
 
 var upgrades = {
 	0: {

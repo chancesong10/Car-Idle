@@ -35,6 +35,7 @@ func switch_item_special_shop(select):
 	next.visible = true
 	prev.visible = true
 	briefcase_upgrades.visible = false
+	select = select % game_manager.upgrades.size()
 	for i in range(game_manager.upgrades.size()):
 		if select == i:
 			currItem = select
@@ -56,6 +57,11 @@ func switch_item_special_shop(select):
 					engine.visible = false
 					bumper.visible = false
 					
+					
+func upgrade_breifcase_gear_text():
+	label_gear.text = "increases speed by " + str(game_manager.gear_basic_production * (game_manager.gears_owned + 1)
+	 - game_manager.gear_basic_production * game_manager.gears_owned) + "m/h"
+	label_price_gear.text = "PURCHASE " + str(round(game_manager.cost_gear())) + "M"
 
 func update_gear_text():
 	label_item.text = "bigger gears"
@@ -67,6 +73,7 @@ func switch_shop(sel):
 	match currShop:
 		0: #UPGRADE SHOP
 			upgrades()
+			upgrade_breifcase_gear_text()
 		1: #SPECIAL SHOP
 			switch_item_special_shop(currItem)
 		2:
@@ -162,14 +169,20 @@ func _on_magic_pressed() -> void:
 	switch_shop(currShop)
 
 
+@onready var label_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/description gear"
+@onready var label_price_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/upgrade gear"
+
 func _on_upgrade_fuel_pressed():
-	game_manager.upgrade_fuel()
+	upgrade_breifcase_gear_text()
+	game_manager.upgrade_gear()
+	
 	
 
 
 
 func _on_upgrade_cpu_pressed():
-	pass # Replace with function body.
+	pass
+
 	
 
 

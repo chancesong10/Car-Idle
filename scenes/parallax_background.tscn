@@ -13,10 +13,15 @@ script/source = "extends ParallaxBackground
 	#\"fast\": 8.0
 #}
 #@export var scroll_speed = speedDict[\"slow\"]
+
+
 func _process(delta):
-	
-	if (game_manager.current_miles_per_second < game_manager.MAX_SCROLL_SPEED):
-		scroll_base_offset.y += game_manager.current_miles_per_second
+	var current_speed = game_manager.current_miles_per_second / 10	
+	if (current_speed < game_manager.MAX_SCROLL_SPEED):
+		if current_speed < 1:
+			scroll_base_offset.y += 1
+		else:
+			scroll_base_offset.y += current_speed
 	else:
 		scroll_base_offset.y += game_manager.MAX_SCROLL_SPEED
 "
