@@ -5,7 +5,8 @@
 [ext_resource type="Script" path="res://scripts/enemy/Sprite2D.gd" id="3_kyygg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v2lnq"]
-height = 46.0
+radius = 12.0
+height = 52.0
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(2, 2)

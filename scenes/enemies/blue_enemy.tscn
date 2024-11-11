@@ -9,10 +9,6 @@ height = 47.0
 
 [node name="BlueEnemy" instance=ExtResource("1_re8aa")]
 script = ExtResource("2_o0bmm")
-BASE_SPEED = 500
-exp_gain = 100
-MAX_HEALTH = 100
-BASE_ARMOR = 0
 
 [node name="Sprite2D" parent="." index="0"]
 region_rect = Rect2(426, 111, 26, 44)

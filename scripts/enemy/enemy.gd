@@ -41,14 +41,17 @@ func _physics_process(delta):
 	if collision: 
 		var collider = collision.get_collider()
 		if collider is Player:
-			pass
+			if BASE_ARMOR <= collider.armor:
+				velocity = collision.get_normal() * push_force
+				take_damage(MAX_HEALTH)
+			else:
+				collider.death()
 		else:
 			velocity = velocity.bounce(collision.get_normal()) * 0.7
 			if collider is CarEnemy:
 				#print("applying push")
 				collider.take_damage(MAX_HEALTH)
 				collider.velocity = -collision.get_normal() * push_force
-		
 	rotation += rotation_speed * delta
 
 func take_damage(damage: int):
