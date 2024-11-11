@@ -21,7 +21,9 @@ var exp_req = get_req_exp(current_level + 1)
 
 var miles = 0
 var base_miles_per_second = 1
-var current_miles_per_second = 0
+var current_miles_per_second = 1
+var max_miles_per_second = 1
+var acceleration = 1
 
 var engine_level = 1
 var engine_multiplier = 1
@@ -49,11 +51,15 @@ func update_current_boss():
 
 func update_score(delta):
 	if boss_fight_active == false:
-		current_miles_per_second = (base_miles_per_second + production_gear()) * level_multiplier * engine_multiplier
+		if current_miles_per_second < max_miles_per_second:
+			current_miles_per_second += acceleration * delta
+			
+		max_miles_per_second = (base_miles_per_second + production_gear()) * level_multiplier * engine_multiplier
 		miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
-		total_miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
-		gain_exp(current_miles_per_second * delta)
-		print(current_miles_per_second)
+		total_miles += delta * max_miles_per_second * level_multiplier * engine_multiplier
+		gain_exp(max_miles_per_second * delta)
+		print("current:", current_miles_per_second)
+		print("max:", max_miles_per_second)
 		
 		# boss fight triggers
 		if current_miles_per_second >= 10000000 and current_boss == 0:
@@ -63,7 +69,7 @@ func update_score(delta):
 		
 func update_score_ui():
 	label.text = str(snapped(miles, 1))
-	labelHR.text = str(current_miles_per_second) + " miles/second"
+	labelHR.text = str(snapped(current_miles_per_second, 0.1)) + " miles/second"
 	labelLevel.text = str(current_level)
 	labelEXP.text = str(snapped(exp_total, 1))
 	labelGears.text = str(gears)

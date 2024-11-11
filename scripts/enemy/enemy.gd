@@ -23,7 +23,7 @@ func _ready():
 func death():
 	var explosion = death_explosion.instantiate()
 	get_tree().root.add_child(explosion)
-	explosion.speed = game_manager.current_miles_per_second
+	explosion.speed = game_manager.current_miles_per_second / 10
 	explosion.max_speed = game_manager.MAX_SCROLL_SPEED
 	explosion.global_position = global_position
 	game_manager.gain_exp(exp_gain)

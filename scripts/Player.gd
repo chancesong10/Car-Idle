@@ -43,10 +43,11 @@ func death():
 		$CollisionShape2D.disabled = true
 		var explosion = death_explosion.instantiate()
 		get_tree().root.add_child(explosion)
-		explosion.speed = game_manager.current_miles_per_second
+		explosion.speed = game_manager.current_miles_per_second / 10
 		explosion.max_speed = game_manager.MAX_SCROLL_SPEED
 		explosion.global_position = global_position
 		sprite2d.respawning()
+		game_manager.current_miles_per_second = 0
 		$Timer.start(1) 
 	#HitStopManager.hit_stop_short()
 
