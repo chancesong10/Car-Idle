@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name BossEnemy
 
-var move_speed = 200
+var BASE_SPEED = 200
 var target_position
 
 var shake_amplitude = 1
@@ -23,7 +23,7 @@ func _physics_process(delta):
 	var distance_to_target = global_position.distance_to(target_position)
 
 	if distance_to_target > 10:
-		position = position.move_toward(target_position, move_speed * delta)
+		position = position.move_toward(target_position, BASE_SPEED * delta)
 	else:
 		velocity = Vector2.ZERO
 		

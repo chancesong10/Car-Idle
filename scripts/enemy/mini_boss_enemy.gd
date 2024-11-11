@@ -5,8 +5,8 @@ var missile_scene = preload("res://scenes/Weapons/missile.tscn")
 var alive = true
 
 func _ready():
-	move_speed = 100
-	velocity = Vector2(0, 200).normalized() * move_speed
+	BASE_SPEED = 100
+	velocity = Vector2(0, 200).normalized() * BASE_SPEED
 	timer.base_wait_time = 1.0
 
 func _on_timer_timeout():

@@ -24,6 +24,7 @@ func _process(delta):
 			scroll_base_offset.y += current_speed
 	else:
 		scroll_base_offset.y += game_manager.MAX_SCROLL_SPEED
+		print(\"max speed reached\")
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vuvrt"]
