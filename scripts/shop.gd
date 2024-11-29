@@ -194,4 +194,4 @@ func _on_upgrade_plating_pressed():
 
 
 func _on_upgrade_parts_pressed():
-	pass # Replace with function body.
+	game_manager.upgrade_parts()

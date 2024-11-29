@@ -170,6 +170,22 @@ func upgrade_gear():
 	else:
 		return false
 
+var parts_owned = 0
+
+func cost_parts():
+	return round((4 * pow(1.05, parts_owned)))
+
+var curr_cost_parts = 0
+func upgrade_parts():
+	if miles >= cost_parts():
+		curr_cost_parts = cost_parts()
+		miles -= curr_cost_parts
+		parts_owned += 1
+		acceleration += 1
+		return true
+	else:
+		return false
+
 var upgrades = {
 	0: {
 		"Name": "engine",
