@@ -41,6 +41,7 @@ var current_boss = 0
 var boss_fight_active = false
 
 @onready var shop_variables = $"../shop"
+@onready var curr_acceleration: Label = $"VBoxContainer/Miles per hr/curr acceleration"
 
 
 
@@ -73,6 +74,7 @@ func update_score_ui():
 	labelLevel.text = str(current_level)
 	labelEXP.text = str(snapped(exp_total, 1))
 	labelGears.text = str(gears)
+	curr_acceleration.text = "acceleration: " + str(acceleration) + " m/h"
 
 func _process(delta):
 	update_score(delta)
