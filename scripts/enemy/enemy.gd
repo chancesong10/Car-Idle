@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 class_name CarEnemy
+signal car_exited_lane(lane_index)
 
 @onready var sprite_2d = $Sprite2D
 
@@ -16,11 +17,16 @@ var death_explosion = preload("res://scenes/explosions/explosion.tscn")
 var rotation_speed = 0
 var health = 100
 var armor = 0
+var lane_index = -1
+var is_dying = false
 
 func _ready():
 	velocity = Vector2(0, 200).normalized() * BASE_SPEED
 
 func death():
+	if is_dying:
+		return
+	is_dying = true
 	var explosion = death_explosion.instantiate()
 	get_tree().root.add_child(explosion)
 	explosion.speed = game_manager.current_miles_per_second / 10
@@ -29,6 +35,7 @@ func death():
 	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
 	#HitStopManager.hit_stop_short()
+	car_exited_lane.emit()
 	queue_free()
 
 func death_animation():
@@ -53,6 +60,10 @@ func _physics_process(delta):
 				collider.take_damage(MAX_HEALTH)
 				collider.velocity = -collision.get_normal() * push_force
 	rotation += rotation_speed * delta
+	
+	if position.y > get_viewport_rect().size.y + 100: 
+		car_exited_lane.emit() # Emit the signal with the lane index
+		queue_free()
 
 func take_damage(damage: int):
 	health -= damage

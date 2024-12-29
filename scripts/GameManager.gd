@@ -58,8 +58,8 @@ func update_score(delta):
 		miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
 		total_miles += delta * max_miles_per_second * level_multiplier * engine_multiplier
 		gain_exp(max_miles_per_second * delta)
-		print("current:", current_miles_per_second)
-		print("max:", max_miles_per_second)
+		#print("current:", current_miles_per_second)
+		#print("max:", max_miles_per_second)
 		
 		# boss fight triggers
 		if current_miles_per_second >= 10000000 and current_boss == 0:
