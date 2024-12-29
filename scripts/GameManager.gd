@@ -59,8 +59,8 @@ func update_score(delta):
 		miles += delta * current_miles_per_second * level_multiplier * engine_multiplier
 		total_miles += delta * max_miles_per_second * level_multiplier * engine_multiplier
 		gain_exp(max_miles_per_second * delta)
-		print("current:", current_miles_per_second)
-		print("max:", max_miles_per_second)
+		#print("current:", current_miles_per_second)
+		#print("max:", max_miles_per_second)
 		
 		# boss fight triggers
 		if current_miles_per_second >= 10000000 and current_boss == 0:
@@ -204,3 +204,109 @@ var upgrades = {
 		}
 	
 }
+
+
+func _ready():
+	for n in 100:
+		print(get_drops(get_rarity()))
+
+var drops = { "common"    : 1500, #materials
+			  "rare"      : 750,  #more materials
+			  "epic"      : 250,  #gears + materials
+			  "legendary" : 50,   #lots of materials + gears
+			  "skibidi"   : 5}    #car skin
+			
+var rng = RandomNumberGenerator.new()
+
+var common_table= {"parts A" : 3000,
+				   "parts B" : 2000,
+				   "parts C" : 1000,
+				   "parts A and B" : 800,
+				   "parts A and C" : 600,
+				   "parts B and C" : 400,
+				   "parts A B and C" :100}
+				
+var rare_table= {  "x2 parts A" : 3000,
+				   "x2 parts B" : 2000,
+				   "x2 parts C" : 1000,
+				   "x2 parts A and B" : 800,
+				   "x2 parts A and C" : 600,
+				   "x2 parts B and C" : 400,
+				   "x2 parts A B and C" :100}
+				
+var epic_table = { "x4 parts A" : 2000,
+				   "x4 parts B" : 1750,
+				   "x4 parts C" :  1500,
+				   "3 gears and x4 A": 1000,
+				   "5 gears and x4 A and B" : 500,
+				   "7 gears and x4 A and B and C" : 100,
+}
+
+var legendary_table = { "20 gears" : 2000,
+				  "25 gears + x8 A" : 1000,
+				  "30 gears + x8 A and B" : 750,
+				  "35 gears + x8 A and B and C" : 500,
+				  "100 gears" : 100}
+				
+var skibidi = "CARRRRR"
+
+
+func get_rarity():
+	rng.randomize()
+	
+	var sum = 0
+	
+	for n in drops:
+		sum += drops[n]
+	
+	var item = rng.randi_range(0, sum)
+	
+	for n in drops:
+		if item <= drops[n]:
+			return n
+		item -= drops[n]
+		
+func get_drops(n):
+	rng.randomize()
+	
+	var sum = 0
+	
+	if n == "common":
+		for o in common_table:
+			sum += common_table[o]
+		var item = rng.randi_range(0, sum)
+		for o in common_table:
+			if item <= common_table[o]:
+				print("common")
+				return o
+			item -= common_table[o]
+	elif n == "rare":
+		for o in rare_table:
+			sum += rare_table[o]
+		var item = rng.randi_range(0, sum)
+		for o in rare_table:
+			if item <= rare_table[o]:
+				print("rare")
+				return o
+	elif n == "epic":
+		for o in epic_table:
+			sum += epic_table[o]
+		var item = rng.randi_range(0, sum)
+		for o in epic_table:
+			if item <= epic_table[o]:
+				print("epic")
+				return o
+	elif n == "legendary":
+		for o in legendary_table:
+			sum += legendary_table[o]
+		var item = rng.randi_range(0, sum)
+		for o in legendary_table:
+			if item <= legendary_table[o]:
+				print("legendary")
+				return o
+				
+	elif n == "skibidi":
+		return skibidi
+	else:
+		print("failed")
+		

@@ -128,6 +128,7 @@ text = "100 Miles/Second"
 horizontal_alignment = 1
 
 [node name="curr acceleration" type="Label" parent="GameManager/VBoxContainer/Miles per hr"]
+layout_mode = 0
 offset_left = 192.0
 offset_top = 28.0
 offset_right = 424.0
