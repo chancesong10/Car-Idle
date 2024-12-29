@@ -14,7 +14,8 @@ extends CanvasLayer
 @onready var gear: Sprite2D = $Panel/Control/gear
 @onready var engine: Sprite2D = $Panel/Control/engine
 @onready var bumper: Sprite2D = $Panel/Control/bumper
-
+@onready var label_price_parts = $"Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/description parts"
+@onready var upgrade_parts: Button = $"Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/upgrade parts"
 
 
 
@@ -39,7 +40,7 @@ func switch_item_special_shop(select):
 	for i in range(game_manager.upgrades.size()):
 		if select == i:
 			currItem = select
-			print("current item:" + str(currItem))
+			#print("current item:" + str(currItem))
 			match currItem:
 				0:
 					update_engine_text()
@@ -62,6 +63,12 @@ func upgrade_breifcase_gear_text():
 	label_gear.text = "increases speed by " + str(game_manager.gear_basic_production * (game_manager.gears_owned + 1)
 	 - game_manager.gear_basic_production * game_manager.gears_owned) + "m/h"
 	label_price_gear.text = "PURCHASE " + str(round(game_manager.cost_gear())) + "M"
+	
+func upgrade_briefcase_parts_text():
+	label_price_parts.text = "Increases Acceleration by 
+	" + "1" + "m/h"
+	upgrade_parts.text = "PURCHASE " + str(round(game_manager.cost_parts())) + "M"
+	
 
 func update_gear_text():
 	label_item.text = "bigger gears"
@@ -69,11 +76,12 @@ func update_gear_text():
 	label_price.text = str(price_engine) + " M"
 	
 func switch_shop(sel):
-	print("current shop" + str(currShop))
+	#print("current shop" + str(currShop))
 	match currShop:
 		0: #UPGRADE SHOP
 			upgrades()
 			upgrade_breifcase_gear_text()
+			upgrade_briefcase_parts_text()
 		1: #SPECIAL SHOP
 			switch_item_special_shop(currItem)
 		2:
@@ -194,4 +202,5 @@ func _on_upgrade_plating_pressed():
 
 
 func _on_upgrade_parts_pressed():
+	upgrade_briefcase_parts_text()
 	game_manager.upgrade_parts()
