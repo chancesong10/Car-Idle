@@ -40,7 +40,7 @@ func switch_item_special_shop(select):
 	for i in range(game_manager.upgrades.size()):
 		if select == i:
 			currItem = select
-			print("current item:" + str(currItem))
+			#print("current item:" + str(currItem))
 			match currItem:
 				0:
 					update_engine_text()
@@ -76,7 +76,7 @@ func update_gear_text():
 	label_price.text = str(price_engine) + " M"
 	
 func switch_shop(sel):
-	print("current shop" + str(currShop))
+	#print("current shop" + str(currShop))
 	match currShop:
 		0: #UPGRADE SHOP
 			upgrades()

@@ -28,6 +28,8 @@ func death():
 	explosion.global_position = global_position
 	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
+	print(LootManager.get_rarity())
+	print("a")
 	#HitStopManager.hit_stop_short()
 	queue_free()
 

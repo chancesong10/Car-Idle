@@ -1,10 +1,15 @@
-extends Node2D
+extends Node
 
 
-
-func _ready():
-	for n in 100:
-		print(get_drops(get_rarity()))
+#func _ready():
+	#var rarity
+	#var drop
+	#for n in 100:
+		##print(get_drops(get_rarity()))
+		#rarity = get_rarity()
+		#drop = get_drops(rarity)
+		#print("rarity: " + str(rarity) + ". drop: " + str(drop))
+		
 
 var drops = { "common"    : 1500, #materials
 			  "rare"      : 750,  #more materials
@@ -73,7 +78,6 @@ func get_drops(n):
 		var item = rng.randi_range(0, sum)
 		for o in common_table:
 			if item <= common_table[o]:
-				print("common")
 				return o
 			item -= common_table[o]
 	elif n == "rare":
@@ -82,31 +86,31 @@ func get_drops(n):
 		var item = rng.randi_range(0, sum)
 		for o in rare_table:
 			if item <= rare_table[o]:
-				print("rare")
 				return o
+			item -= rare_table[o]
 	elif n == "epic":
 		for o in epic_table:
 			sum += epic_table[o]
 		var item = rng.randi_range(0, sum)
 		for o in epic_table:
 			if item <= epic_table[o]:
-				print("epic")
 				return o
+			item -= epic_table[o]
 	elif n == "legendary":
 		for o in legendary_table:
 			sum += legendary_table[o]
 		var item = rng.randi_range(0, sum)
 		for o in legendary_table:
 			if item <= legendary_table[o]:
-				print("legendary")
 				return o
-				
+			item -= legendary_table[o]
 	elif n == "skibidi":
 		return skibidi
 	else:
 		print("failed")
 		
-		
-		
-		
-	
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
