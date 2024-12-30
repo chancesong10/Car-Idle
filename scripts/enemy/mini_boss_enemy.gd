@@ -8,6 +8,7 @@ func _ready():
 	BASE_SPEED = 100
 	velocity = Vector2(0, 200).normalized() * BASE_SPEED
 	timer.base_wait_time = 1.0
+	loot_table = ["glass"]
 
 func _on_timer_timeout():
 	# spawn missile
@@ -19,3 +20,4 @@ func _on_timer_timeout():
 func death():
 	alive = false
 	super.death()
+	

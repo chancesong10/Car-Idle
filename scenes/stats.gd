@@ -7,7 +7,7 @@ extends CanvasLayer
 @onready var game_manager = %GameManager 
 @onready var shop = $"../shop"
 
-var button = 0
+var button_off = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -22,9 +22,9 @@ func _process(delta):
 
 
 func _on_open_stats_pressed():
-	if button == 0:
+	if button_off: 
 		get_node("Anim").play("move in")
-		button = 1
+		button_off = false
 	current_damage.text = "Current Dammage :  " + str(game_manager.current_extra_damage + 1)
 	total_miles.text = "Total Miles Traveled :  "  + str(snapped((game_manager.total_miles), 1))
 	miles_multiplied.text = "miles multiplier :  " + str(game_manager.engine_multiplier * game_manager.level_multiplier)
@@ -35,7 +35,7 @@ func _on_open_stats_pressed():
 
 
 func _on_close_pressed():
-	button = 1
-	if button == 1:
+	button_off = false
+	if not button_off:
 		get_node("Anim").play("move out")
-		button = 0
+		button_off = true

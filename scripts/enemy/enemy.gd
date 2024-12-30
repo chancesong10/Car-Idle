@@ -19,6 +19,7 @@ var health = 100
 var armor = 0
 var lane_index = -1
 var is_dying = false
+#var enemy_type = "ENEMY_BASE"
 
 func _ready():
 	velocity = Vector2(0, 200).normalized() * BASE_SPEED
@@ -34,10 +35,19 @@ func death():
 	explosion.global_position = global_position
 	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
-	print(LootManager.get_rarity())
+	var rarity = LootManager.get_rarity()
+	var drops = get_drops(rarity)
+	LootManager.add_to_inventory(drops)
+	print(LootManager.inventory)
 	#HitStopManager.hit_stop_short()
 	car_exited_lane.emit()
 	queue_free()
+
+var loot_table = ["wood"]
+
+func get_drops(rarity):
+	return loot_table[0]
+	
 
 func death_animation():
 	sprite_2d.death()

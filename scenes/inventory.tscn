@@ -1,0 +1,249 @@
+[gd_scene load_steps=19 format=3 uid="uid://b36qte2ojbgky"]
+
+[ext_resource type="FontFile" uid="uid://bhsxgfwcq85ct" path="res://assets/Stacked pixel.ttf" id="1_j3ik2"]
+[ext_resource type="Script" path="res://scenes/inventory.gd" id="1_w82gm"]
+[ext_resource type="Texture2D" uid="uid://dxda8c33eqgrw" path="res://assets/inventory-background.png" id="2_5j17i"]
+[ext_resource type="Texture2D" uid="uid://crtm41llkf74x" path="res://assets/Icon14_13.png" id="3_6pw8i"]
+[ext_resource type="Texture2D" uid="uid://b2dhq54u4igem" path="res://assets/Icon14_22.png" id="4_3e5dl"]
+[ext_resource type="Texture2D" uid="uid://b6kbd6sdkb8wd" path="res://assets/Icon14_26.png" id="5_i3wx1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1egow"]
+bg_color = Color(0.600378, 0.459925, 0.398973, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 5
+border_color = Color(1.65302e-05, 1.65302e-05, 1.65302e-05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ka7r2"]
+bg_color = Color(0.737255, 0.2, 0.286275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cd47p"]
+bg_color = Color(0.737255, 0.2, 0.286275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj8kq"]
+bg_color = Color(0.737255, 0.2, 0.286275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rs8c"]
+bg_color = Color(0.735517, 0.201002, 0.286901, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0177324, 0.0177324, 0.0177324, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar1x6"]
+bg_color = Color(0.6, 0.458824, 0.4, 1)
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_dt1rl"]
+
+[sub_resource type="Animation" id="Animation_6m7o4"]
+resource_name = "new_animation"
+
+[sub_resource type="Animation" id="Animation_c0jmm"]
+resource_name = "move in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(51, -720), Vector2(51, 69)]
+}
+
+[sub_resource type="Animation" id="Animation_a07uy"]
+resource_name = "move out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(51, 69), Vector2(51, -716)]
+}
+
+[sub_resource type="Animation" id="Animation_1j10k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(51, -720)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1bl67"]
+_data = {
+"RESET": SubResource("Animation_1j10k"),
+"move in": SubResource("Animation_c0jmm"),
+"move out": SubResource("Animation_a07uy"),
+"new_animation": SubResource("Animation_6m7o4")
+}
+
+[node name="inventory" type="CanvasLayer"]
+script = ExtResource("1_w82gm")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 51.0
+offset_top = -720.0
+offset_right = 570.0
+offset_bottom = -22.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1egow")
+
+[node name="close" type="Button" parent="Panel"]
+offset_left = 422.0
+offset_top = 25.0
+offset_right = 500.0
+offset_bottom = 56.0
+theme_override_fonts/font = ExtResource("1_j3ik2")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ka7r2")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_cd47p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vj8kq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5rs8c")
+text = "close"
+
+[node name="title" type="Label" parent="Panel"]
+offset_left = 21.0
+offset_top = 27.0
+offset_right = 483.0
+offset_bottom = 122.0
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_j3ik2")
+theme_override_font_sizes/font_size = 50
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 88.0
+offset_right = 473.0
+offset_bottom = 663.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ar1x6")
+
+[node name="GridContainer" type="GridContainer" parent="Panel/Panel"]
+offset_top = 3.99994
+offset_right = 421.0
+offset_bottom = 576.0
+columns = 4
+
+[node name="box1" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/GridContainer/box1"]
+position = Vector2(51, 52)
+scale = Vector2(2.21875, 1.71094)
+texture = ExtResource("3_6pw8i")
+
+[node name="box2" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/GridContainer/box2"]
+position = Vector2(51, 51)
+scale = Vector2(2.1875, 2.15625)
+texture = ExtResource("4_3e5dl")
+
+[node name="box3" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/GridContainer/box3"]
+position = Vector2(50, 50)
+scale = Vector2(1.9375, 2.0625)
+texture = ExtResource("5_i3wx1")
+
+[node name="box4" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box5" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box6" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box7" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box8" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box9" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="box10" type="TextureRect" parent="Panel/Panel/GridContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_direction = 1
+layout_mode = 2
+theme = SubResource("Theme_dt1rl")
+texture = ExtResource("2_5j17i")
+expand_mode = 3
+
+[node name="Anim" type="AnimationPlayer" parent="Panel"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_1bl67")
+}
+
+[connection signal="pressed" from="Panel/close" to="." method="_on_close_pressed"]

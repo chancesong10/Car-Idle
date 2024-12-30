@@ -11,9 +11,9 @@ extends Node
 		#print("rarity: " + str(rarity) + ". drop: " + str(drop))
 		
 
-var drops = { "common"    : 1500, #materials
-			  "rare"      : 750,  #more materials
-			  "epic"      : 250,  #gears + materials
+var drops = { "common"    : 15000, #materials
+			  "rare"      : 7500,  #more materials
+			  "epic"      : 2500,  #gears + materials
 			  "legendary" : 50,   #lots of materials + gears
 			  "skibidi"   : 5}    #car skin
 			
@@ -67,49 +67,55 @@ func get_rarity():
 			return n
 		item -= drops[n]
 		
-func get_drops(n):
-	rng.randomize()
-	
-	var sum = 0
-	
-	if n == "common":
-		for o in common_table:
-			sum += common_table[o]
-		var item = rng.randi_range(0, sum)
-		for o in common_table:
-			if item <= common_table[o]:
-				return o
-			item -= common_table[o]
-	elif n == "rare":
-		for o in rare_table:
-			sum += rare_table[o]
-		var item = rng.randi_range(0, sum)
-		for o in rare_table:
-			if item <= rare_table[o]:
-				return o
-			item -= rare_table[o]
-	elif n == "epic":
-		for o in epic_table:
-			sum += epic_table[o]
-		var item = rng.randi_range(0, sum)
-		for o in epic_table:
-			if item <= epic_table[o]:
-				return o
-			item -= epic_table[o]
-	elif n == "legendary":
-		for o in legendary_table:
-			sum += legendary_table[o]
-		var item = rng.randi_range(0, sum)
-		for o in legendary_table:
-			if item <= legendary_table[o]:
-				return o
-			item -= legendary_table[o]
-	elif n == "skibidi":
-		return skibidi
-	else:
-		print("failed")
+#func get_drops(n):
+	#rng.randomize()
+	#
+	#var sum = 0
+	#
+	#if n == "common":
+		#for o in common_table:
+			#sum += common_table[o]
+		#var item = rng.randi_range(0, sum)
+		#for o in common_table:
+			#if item <= common_table[o]:
+				#return o
+			#item -= common_table[o]
+	#elif n == "rare":
+		#for o in rare_table:
+			#sum += rare_table[o]
+		#var item = rng.randi_range(0, sum)
+		#for o in rare_table:
+			#if item <= rare_table[o]:
+				#return o
+			#item -= rare_table[o]
+	#elif n == "epic":
+		#for o in epic_table:
+			#sum += epic_table[o]
+		#var item = rng.randi_range(0, sum)
+		#for o in epic_table:
+			#if item <= epic_table[o]:
+				#return o
+			#item -= epic_table[o]
+	#elif n == "legendary":
+		#for o in legendary_table:
+			#sum += legendary_table[o]
+		#var item = rng.randi_range(0, sum)
+		#for o in legendary_table:
+			#if item <= legendary_table[o]:
+				#return o
+			#item -= legendary_table[o]
+	#elif n == "skibidi":
+		#return skibidi
+	#else:
+		#print("failed")
 		
+var inventory = {}
 
+func add_to_inventory(material):
+	if inventory.has(material):
+		inventory[material] += 1
+	else:
+		inventory[material] = 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
