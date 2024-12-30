@@ -27,7 +27,7 @@ var price_damage := 10000
 var currShop := 0
 
 func _ready():
-	switch_shop(currShop)
+	switch_shop()
 
 
 func switch_item_special_shop(select):
@@ -75,7 +75,7 @@ func update_gear_text():
 	label_description.text = "increases gear drop rate"
 	label_price.text = str(price_engine) + " M"
 	
-func switch_shop(sel):
+func switch_shop():
 	#print("current shop" + str(currShop))
 	match currShop:
 		0: #UPGRADE SHOP
@@ -118,7 +118,7 @@ func _on_open_shop_pressed():
 	if open == false:
 		get_node("Anim").play("move")
 		open = true
-		switch_shop(currShop)
+		switch_shop()
 	else: 
 		get_node("Anim").play("move_away")
 		open = false
@@ -164,17 +164,17 @@ func _on_prev_pressed():
 
 func _on_upgrades_pressed() -> void:
 	currShop = 0
-	switch_shop(currShop)
+	switch_shop()
 
 
 func _on_special_shop_pressed() -> void:
 	currShop = 1
-	switch_shop(currShop)
+	switch_shop()
 
 
 func _on_magic_pressed() -> void:
 	currShop = 2
-	switch_shop(currShop)
+	switch_shop()
 
 
 @onready var label_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/description gear"

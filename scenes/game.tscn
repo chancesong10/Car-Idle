@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://blr4ow6c7ju67" path="res://assets/preview(1).png" id="3_04fng"]
 [ext_resource type="Script" path="res://scripts/progressBar.gd" id="5_u52id"]
 [ext_resource type="PackedScene" uid="uid://cfknhm7qylte8" path="res://scenes/boss_spawner.tscn" id="7_scg8u"]
-[ext_resource type="PackedScene" uid="uid://cto4oo63x40v1" path="res://scenes/joystick.tscn" id="8_bic83"]
 [ext_resource type="PackedScene" uid="uid://benhcdg1yentl" path="res://scenes/shop.tscn" id="11_y3u1n"]
 [ext_resource type="PackedScene" uid="uid://wmkg3m6ew7j2" path="res://scenes/stats.tscn" id="12_4eabx"]
 [ext_resource type="StyleBox" uid="uid://pe8mwcy04352" path="res://assets/backgrounds/menushop.tres" id="12_y3l5e"]
@@ -52,6 +51,7 @@ position = Vector2(0, -528)
 
 [node name="BossRandomTimer" parent="Spawners/BossSpawner" index="0"]
 autostart = true
+min_wait_time = 1
 
 [node name="EnemySpawner" parent="Spawners" instance=ExtResource("1_o0dur")]
 position = Vector2(0, -528)
@@ -185,15 +185,6 @@ horizontal_alignment = 1
 [node name="Player" parent="." instance=ExtResource("1_rb1jh")]
 position = Vector2(0, 232)
 
-[node name="Joystick" parent="Player" instance=ExtResource("8_bic83")]
-position = Vector2(0, -0.500015)
-scale = Vector2(0.025, 0.025)
-
-[node name="Button" parent="Player/Joystick" index="1"]
-offset_left = -6080.0
-offset_right = -5320.0
-offset_bottom = -2345.0
-
 [node name="ParallaxBackground" parent="." instance=ExtResource("1_k1oq6")]
 offset = Vector2(0, 300)
 transform = Transform2D(1, 0, 0, 1, 0, 300)
@@ -290,4 +281,3 @@ text = "BAG"
 
 [editable path="Spawners/BossSpawner"]
 [editable path="Spawners/EnemySpawner"]
-[editable path="Player/Joystick"]
