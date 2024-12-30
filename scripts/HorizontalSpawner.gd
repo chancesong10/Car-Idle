@@ -82,4 +82,4 @@ func spawn():
 func _on_car_exited_lane(lane_index: int):
 	# Free up the lane when the car exits
 	lanes[lane_index] = false
-	print("car exited lane " + str(lane_index))
+	#print("car exited lane " + str(lane_index))

@@ -28,7 +28,7 @@ func _physics_process(delta):
 	if collision:
 		var collider = collision.get_collider()
 		if collider is CarEnemy:
-			print(str(collider.BASE_ARMOR) + " vs " + str(armor))
+			#print(str(collider.BASE_ARMOR) + " vs " + str(armor))
 			if collider.BASE_ARMOR <= armor:
 				collider.velocity = -collision.get_normal() * push_force
 				collider.take_damage(collider.MAX_HEALTH)

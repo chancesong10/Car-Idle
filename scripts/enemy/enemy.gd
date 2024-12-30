@@ -35,7 +35,6 @@ func death():
 	game_manager.gain_exp(exp_gain)
 	game_manager.car_destroyed(1)
 	print(LootManager.get_rarity())
-	print("a")
 	#HitStopManager.hit_stop_short()
 	car_exited_lane.emit()
 	queue_free()
