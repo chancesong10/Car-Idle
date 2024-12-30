@@ -24,5 +24,6 @@ script = ExtResource("3_k3ng1")
 shape = SubResource("CapsuleShape2D_ughw8")
 
 [node name="Timer" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

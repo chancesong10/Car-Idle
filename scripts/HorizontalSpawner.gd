@@ -25,11 +25,11 @@ func _ready():
 func selectNextSpawnling():
 	var random_float = randf()
 	if random_float < 0.7:
-		next_enemy = carScenes["blue"]
-	elif random_float < 0.9:
-		next_enemy = carScenes["white"]
-	else:
 		next_enemy = carScenes["missile_truck"]
+	elif random_float < 0.9:
+		next_enemy = carScenes["truck"]
+	else:
+		next_enemy = carScenes["blue"]
 
 func selectSpawnLane() -> Dictionary:
 	var available_lanes = []
