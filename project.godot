@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 HitStopManager="*res://scripts/hit_stop_manager.gd"
-LaneManager="*res://LaneManager.gd"
 LootManager="*res://LootManager.gd"
+LaneManager="*res://LaneManager.gd"
 
 [display]
 
