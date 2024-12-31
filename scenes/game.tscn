@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://huysum0s7vnh"]
+[gd_scene load_steps=18 format=3 uid="uid://huysum0s7vnh"]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_5igjj"]
 [ext_resource type="PackedScene" uid="uid://c5f8d1tcnhigu" path="res://scenes/parallax_background.tscn" id="1_k1oq6"]

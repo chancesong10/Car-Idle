@@ -109,13 +109,16 @@ func get_rarity():
 	#else:
 		#print("failed")
 		
-var inventory = {}
+var inventory = {"metal" : 0,
+				 "wood" : 0,
+				 "glass" : 0}
 
 func add_to_inventory(material):
 	if inventory.has(material):
 		inventory[material] += 1
 	else:
 		inventory[material] = 1
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
