@@ -49,6 +49,3 @@ func spawn_minion():
 func _on_boss_random_timer_timeout():
 	spawn_minion()
 
-
-func _on_enemy_spawner_spawned(spawn):
-	pass # Replace with function body.

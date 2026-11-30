@@ -5,18 +5,15 @@ var speed = 0
 var max_speed
 var in_place = false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if not in_place:
-		if speed > max_speed:
-			speed = max_speed
-		position.y += speed
-		
+		# speed is in pixels per frame at 60 fps; scale by delta so it doesn't
+		# depend on the device's refresh rate.
+		position.y += min(speed, max_speed) * delta * 60
 
 func _on_body_entered(body):
 	#print("body:", body)
 	if body is BossEnemy:
-		print("explosion damaging boss")
 		body.take_damage(1)
 
 

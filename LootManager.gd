@@ -52,21 +52,22 @@ var legendary_table = { "20 gears" : 2000,
 var skibidi = "CARRRRR"
 
 
-func get_rarity():
+func _ready():
 	rng.randomize()
-	
+
+func get_rarity():
 	var sum = 0
-	
 	for n in drops:
 		sum += drops[n]
-	
-	var item = rng.randi_range(0, sum)
-	
+
+	# Pick a number in [0, sum) and walk the weights. Using sum - 1 and `<` gives
+	# every rarity exactly its weight (the old inclusive range was off by one).
+	var item = rng.randi_range(0, sum - 1)
 	for n in drops:
-		if item <= drops[n]:
+		if item < drops[n]:
 			return n
 		item -= drops[n]
-		
+
 #func get_drops(n):
 	#rng.randomize()
 	#
@@ -109,6 +110,8 @@ func get_rarity():
 	#else:
 		#print("failed")
 		
+signal inventory_changed
+
 var inventory = {"metal" : 0,
 				 "wood" : 0,
 				 "glass" : 0}
@@ -118,8 +121,4 @@ func add_to_inventory(material):
 		inventory[material] += 1
 	else:
 		inventory[material] = 1
-	
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+	inventory_changed.emit()
