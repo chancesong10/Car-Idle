@@ -1,5 +1,10 @@
 extends CanvasLayer
 
+# Which tab of the shop is showing.
+enum ShopTab { UPGRADES, SPECIAL, MAGIC }
+
+# Items in the special shop, in the order next/prev cycles through them.
+enum SpecialItem { ENGINE, BUMPERS, BIGGER_GEARS }
 
 @onready var game_manager = %GameManager
 @onready var label_item = $Panel/Control/item
@@ -16,191 +21,155 @@ extends CanvasLayer
 @onready var bumper: Sprite2D = $Panel/Control/bumper
 @onready var label_price_parts = $"Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/description parts"
 @onready var upgrade_parts: Button = $"Panel/Control/briefcaseUpgrades/VBoxContainer/optomized parts/upgrade parts"
+@onready var label_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/description gear"
+@onready var label_price_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/upgrade gear"
 
-
-
-var engine_multiplier : int = 2
-var currItem := 0
-var select := 0
-var price_engine := 1000
-var price_damage := 10000
-var currShop := 0
+var curr_item: int = SpecialItem.ENGINE
+var curr_shop: int = ShopTab.UPGRADES
+var open := false
 
 func _ready():
 	switch_shop()
 
+# --- tab switching ----------------------------------------------------------
 
-func switch_item_special_shop(select):
-	title.text = "special shop"
-	purchase.visible = true
-	next.visible = true
-	prev.visible = true
-	briefcase_upgrades.visible = false
-	select = select % game_manager.upgrades.size()
-	for i in range(game_manager.upgrades.size()):
-		if select == i:
-			currItem = select
-			#print("current item:" + str(currItem))
-			match currItem:
-				0:
-					update_engine_text()
-					engine.visible = true
-					bumper.visible = false
-					gear.visible = false
-				1:
-					update_damage_text()
-					bumper.visible = true
-					engine.visible = false
-					gear.visible = false
-				2:
-					update_gear_text()
-					gear.visible = true
-					engine.visible = false
-					bumper.visible = false
-					
-					
-func upgrade_breifcase_gear_text():
-	label_gear.text = "increases speed by " + str(game_manager.gear_basic_production * (game_manager.gears_owned + 1)
-	 - game_manager.gear_basic_production * game_manager.gears_owned) + "m/h"
-	label_price_gear.text = "PURCHASE " + str(round(game_manager.cost_gear())) + "M"
-	
-func upgrade_briefcase_parts_text():
-	label_price_parts.text = "Increases Acceleration by 
-	" + "1" + "m/h"
-	upgrade_parts.text = "PURCHASE " + str(round(game_manager.cost_parts())) + "M"
-	
-
-func update_gear_text():
-	label_item.text = "bigger gears"
-	label_description.text = "increases gear drop rate"
-	label_price.text = str(price_engine) + " M"
-	
 func switch_shop():
-	#print("current shop" + str(currShop))
-	match currShop:
-		0: #UPGRADE SHOP
-			upgrades()
-			upgrade_breifcase_gear_text()
-			upgrade_briefcase_parts_text()
-		1: #SPECIAL SHOP
-			switch_item_special_shop(currItem)
-		2:
-			magic_shop()
+	match curr_shop:
+		ShopTab.UPGRADES:
+			show_upgrades_shop()
+		ShopTab.SPECIAL:
+			show_special_item(curr_item)
+		ShopTab.MAGIC:
+			show_magic_shop()
 
-func magic_shop():
+func show_upgrades_shop():
+	title.text = "upgrades shop"
+	empty_out_button_and_text()
+	briefcase_upgrades.visible = true
+	update_briefcase_gear_text()
+	update_briefcase_parts_text()
+
+func show_magic_shop():
 	title.text = "magic shop"
 	empty_out_button_and_text()
 	briefcase_upgrades.visible = false
-	
-			
-func upgrades():
-	briefcase_upgrades.visible = true
-	title.text = "upgrades shop"
-	empty_out_button_and_text()
+
+func show_special_item(item: int):
+	title.text = "special shop"
+	briefcase_upgrades.visible = false
+	purchase.visible = true
+	next.visible = true
+	prev.visible = true
+	# posmod wraps -1 back to the last item (plain % would give -1 and do nothing).
+	curr_item = posmod(item, SpecialItem.size())
+	engine.visible = curr_item == SpecialItem.ENGINE
+	bumper.visible = curr_item == SpecialItem.BUMPERS
+	gear.visible = curr_item == SpecialItem.BIGGER_GEARS
+	update_special_item_text()
 
 func empty_out_button_and_text():
 	engine.visible = false
 	bumper.visible = false
+	gear.visible = false
 	label_item.text = ""
 	label_description.text = ""
 	label_price.text = ""
 	purchase.visible = false
 	next.visible = false
 	prev.visible = false
-	gear.visible = false
 
-	
-func _process(delta):
-	pass
+# --- text ---------------------------------------------------------------------
 
-var open = false
+func update_special_item_text():
+	match curr_item:
+		SpecialItem.ENGINE:
+			label_item.text = "V" + str(game_manager.engine_level) + " Engine"
+			label_description.text = "x2 Miles/Second"
+			set_price(game_manager.engine_cost(), game_manager.engine_maxed())
+		SpecialItem.BUMPERS:
+			label_item.text = "explosive bumpers"
+			label_description.text = "+1 damage"
+			set_price(game_manager.damage_cost(), game_manager.damage_maxed())
+		SpecialItem.BIGGER_GEARS:
+			label_item.text = "bigger gears"
+			label_description.text = "increases gear drop rate"
+			label_price.text = "coming soon"
+			purchase.disabled = true
+
+func set_price(cost: int, maxed: bool):
+	if maxed:
+		label_price.text = "MAX"
+		purchase.disabled = true
+	else:
+		label_price.text = str(cost) + " M"
+		purchase.disabled = false
+
+func update_briefcase_gear_text():
+	label_gear.text = "increases speed by " + str(game_manager.gear_basic_production) + "m/h"
+	label_price_gear.text = "PURCHASE " + str(game_manager.cost_gear()) + "M"
+
+func update_briefcase_parts_text():
+	label_price_parts.text = "Increases Acceleration by\n" + str(game_manager.parts_acceleration_bonus) + "m/h"
+	upgrade_parts.text = "PURCHASE " + str(game_manager.cost_parts()) + "M"
+
+# --- signal handlers (connected in shop.tscn / game.tscn) ---------------------
+
 func _on_open_shop_pressed():
-	if open == false:
+	if open:
+		get_node("Anim").play("move_away")
+		open = false
+	else:
 		get_node("Anim").play("move")
 		open = true
 		switch_shop()
-	else: 
-		get_node("Anim").play("move_away")
-		open = false
 
 func _on_close_pressed():
-	if open == true:
+	if open:
 		get_node("Anim").play("move_away")
 		open = false
-	print("extra damage:" + str(game_manager.extra_damage))
-	
-
-func update_engine_text():
-	label_item.text = "V" + str(game_manager.engine_level) + " Engine"
-	label_description.text = "x2 Miles/Second"
-	label_price.text = str(price_engine) + " M"
-
-func update_damage_text():
-	label_item.text = "explosive bumpers"
-	label_description.text = "+1 damage"
-	label_price.text = str(price_damage) + " M"
 
 func _on_purchase_pressed():
-	if currItem == 0 and game_manager.upgrade_engine():
-		game_manager.engine_level += 1
-		price_engine = price_engine * 20
-		update_engine_text()
-	elif currItem == 1 and game_manager.upgrade_damage():
-		game_manager.extra_damage += 1
-		print("damage +1")
-		update_damage_text()
+	var bought := false
+	match curr_item:
+		SpecialItem.ENGINE:
+			bought = game_manager.upgrade_engine()
+		SpecialItem.BUMPERS:
+			bought = game_manager.upgrade_damage()
+	if bought:
+		update_special_item_text()
 	else:
 		print("not enough miles")
 
 func _on_next_pressed():
-	switch_item_special_shop(currItem+1)
-
+	show_special_item(curr_item + 1)
 
 func _on_prev_pressed():
-	switch_item_special_shop(currItem-1)
-	
-	
-
+	show_special_item(curr_item - 1)
 
 func _on_upgrades_pressed() -> void:
-	currShop = 0
+	curr_shop = ShopTab.UPGRADES
 	switch_shop()
-
 
 func _on_special_shop_pressed() -> void:
-	currShop = 1
+	curr_shop = ShopTab.SPECIAL
 	switch_shop()
-
 
 func _on_magic_pressed() -> void:
-	currShop = 2
+	curr_shop = ShopTab.MAGIC
 	switch_shop()
 
-
-@onready var label_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/description gear"
-@onready var label_price_gear = $"Panel/Control/briefcaseUpgrades/VBoxContainer/gear/upgrade gear"
-
+# Connected to the "upgrade gear" button (the handler name is historical).
 func _on_upgrade_fuel_pressed():
-	upgrade_breifcase_gear_text()
+	# Buy first, then refresh, so the label shows the *next* price.
 	game_manager.upgrade_gear()
-	
-	
-
-
-
-func _on_upgrade_cpu_pressed():
-	pass
-
-	
-
-
-
-
-func _on_upgrade_plating_pressed():
-	pass # Replace with function body.
-
-
+	update_briefcase_gear_text()
 
 func _on_upgrade_parts_pressed():
-	upgrade_briefcase_parts_text()
 	game_manager.upgrade_parts()
+	update_briefcase_parts_text()
+
+func _on_upgrade_cpu_pressed():
+	pass # not implemented yet
+
+func _on_upgrade_plating_pressed():
+	pass # not implemented yet

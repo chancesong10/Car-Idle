@@ -1,28 +1,22 @@
 extends ProgressBar
 
+# exp_gained fires every frame, so keep a single tween and restart it instead of
+# stacking a new tween per frame (which left dozens fighting over `value`).
+var _tween: Tween
+
 func intialize(current, maximum):
 	max_value = maximum
 	value = current
-			
-func animated_value(target):
-	var tween = create_tween()
-	tween.tween_property(self, "value", target, 0.5)
-
-
-#func _ready() -> void:
-	#await get_tree().create_timer(0.5).timeout
-	#change_exp(50)
-
-#func change_exp(eXp: int):
-	#var tween = create_tween()
-	#tween.tween_property(self, "value", value - (value - eXp), 0.3)
-
 
 func _on_game_manager_exp_gained(growth_data):
-	for line in growth_data:
-		var target_exp = line[0]
-		var max_exp = line[1]
-		max_value = max_exp
-		animated_value(target_exp)
-		if abs(max_value-value) < 0.01:
-			value = min_value
+	# growth_data is a list of [exp, exp_required]; every entry except the last is a
+	# level that was just completed, the last one is progress into the current level.
+	var leveled_up = growth_data.size() > 1
+	var current = growth_data[-1]
+	max_value = current[1]
+	if leveled_up:
+		value = min_value
+	if _tween:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "value", current[0], 0.5)

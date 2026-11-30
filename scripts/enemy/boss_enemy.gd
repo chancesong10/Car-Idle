@@ -11,6 +11,7 @@ var max_health: int = 3
 var current_health: int = 3
 @onready var sprite2d = $Sprite2D
 var game_manager: GameManager
+var is_dead = false
 
 
 var death_explosion = load("res://scenes/explosions/boss_explosion.tscn")
@@ -33,7 +34,8 @@ func _physics_process(delta):
 	position += shake_offset
 
 func take_damage(damage: int):
-	print("boss took " + str(damage) + " damage, now at " + str(current_health) + " health")
+	if is_dead:
+		return
 	sprite2d.damage()
 	current_health -= damage 
 	check_death()
@@ -43,9 +45,11 @@ func check_death():
 		death()
 		
 func death():
-	print("boss died")
+	# Several explosions can hit in the same frame; only reward the kill once.
+	if is_dead:
+		return
+	is_dead = true
 	var explosion = death_explosion.instantiate()
-	print(explosion)
 	explosion.in_place = true
 	explosion.scale *= 2
 	explosion.max_speed = game_manager.MAX_SCROLL_SPEED

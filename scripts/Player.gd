@@ -18,21 +18,25 @@ var tolerance = 10.0
 var death_explosion = preload("res://scenes/explosions/explosion.tscn")
 var sticky = false
 
+const STICK_DISTANCE = 70.0
+
 func _physics_process(delta):
-	var direction = (get_global_mouse_position() - global_position).normalized()
 	var mouse_pos = get_global_mouse_position()
 	if Input.is_action_just_released("screen_pressed"):
 		sticky = false
 	if Input.is_action_pressed("screen_pressed"):
-		if global_position.distance_to(mouse_pos) > 70.0 and not sticky:
-			if direction:
-				velocity = direction * SPEED
+		if global_position.distance_to(mouse_pos) > STICK_DISTANCE and not sticky:
+			# Far from the finger: drive toward it at full speed.
+			velocity = (mouse_pos - global_position).normalized() * SPEED
 		else:
+			# Close enough: follow the finger exactly. Moving there with
+			# move_and_collide (instead of setting global_position) keeps the car
+			# inside the road boundaries and still registers collisions.
 			sticky = true
-			global_position = mouse_pos
-			velocity = Vector2(0,0)
+			# (delta is 0 while HitStopManager freezes time.)
+			velocity = (mouse_pos - global_position) / delta if delta > 0 else Vector2.ZERO
 	else:
-		velocity = Vector2(0,0)
+		velocity = Vector2.ZERO
 	var collision = move_and_collide(velocity * delta)
 	# move_and_slide()
 	if collision and not respawning and not is_dying:
@@ -76,7 +80,6 @@ func respawn():
 	set_physics_process(true)
 	$CollisionShape2D.disabled = false
 	health = MAX_HEALTH
-	print("health is now " + str(MAX_HEALTH))
 	respawning = false
 	is_dying = false
 	
@@ -86,6 +89,5 @@ func take_damage(damage_amount: int):
 		#health -= clamp(damage_amount - armor, 0, INF)
 		health -= damage_amount
 		sprite2d.damage()
-		print("health is now ", health)
 		if health <= 0:
 			death()

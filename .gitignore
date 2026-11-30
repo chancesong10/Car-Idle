@@ -2,3 +2,10 @@
 .godot/
 exports/
 .vscode/
+# Godot editor temp/backup files
+*.tmp
+*.depren
+
+# OS junk
+.DS_Store
+Thumbs.db

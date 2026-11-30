@@ -269,7 +269,6 @@ offset_right = 298.0
 offset_bottom = -317.0
 text = "BAG"
 
-[connection signal="boss_ready" from="Spawners/BossSpawner" to="Spawners/EnemySpawner/RandomTimer" method="_on_boss_spawner_boss_ready"]
 [connection signal="boss_defeated" from="GameManager" to="Spawners/BossSpawner/BossRandomTimer" method="_on_game_manager_boss_defeated"]
 [connection signal="boss_defeated" from="GameManager" to="Spawners/EnemySpawner/RandomTimer" method="_on_game_manager_boss_defeated"]
 [connection signal="exp_gained" from="GameManager" to="GameManager/ProgressBar" method="_on_game_manager_exp_gained"]
